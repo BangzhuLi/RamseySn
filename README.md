@@ -48,6 +48,6 @@ For a quick integrity check with Python and Node.js, run `python3 scripts/check.
 
 ## Contributions and scope
 
-Bangzhu Li coordinated the project and selected research directions. OpenAI ChatGPT and Codex were used extensively for the mathematical discovery, proof searches, writing, formalisation and automated checks. The linked proof uses A. Gupta's independently developed [EffectiveBGT project](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/effective-approximate-groups/lean). The paper credits the relevant counting and projection methods.
+Bangzhu Li coordinated the project and selected research directions. Li credits **GPT-6.3 Astra Pro** with discovering the new proof arguments, writing the paper and developing this project's Lean formalisation. The work used OpenAI's ChatGPT and Codex for proof search, counterexample searches and automated checks. The linked proof uses A. Gupta's independently developed [EffectiveBGT project](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/effective-approximate-groups/lean). The paper credits the relevant counting and projection methods.
 
 The kernel checks concern the exact theorem above. The wider range in the paper's structural Theorem 1.2 has a written proof and only its required specialisation is formalised here. Independent human review and priority assessment remain open. No license for redistribution of the original project material is specified in this snapshot. Third-party dependencies retain their respective licenses.

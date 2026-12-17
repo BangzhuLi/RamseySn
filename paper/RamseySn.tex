@@ -8,8 +8,7 @@
 pdftitle={Ramsey Cayley graphs on the symmetric groups},
 pdfauthor={RamseySn project}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{ink}\textit{Ramsey Cayley graphs on the symmetric groups}}
-\fancyhead[R]{\small\color{ink}Research preprint}
+\fancyhead[C]{\small\color{ink}\textit{Ramsey Cayley graphs on the symmetric groups}}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.25pt}
 \newtheorem{theorem}{Theorem}[section]
@@ -41,14 +40,13 @@ pdfauthor={RamseySn project}]{hyperref}
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
-{\small\sffamily\color{accent} RAMSEYSN PROJECT \quad / \quad PREPRINT \quad / \quad 17 DECEMBER 2026}\par
-\vspace{12pt}
 {\LARGE\bfseries\color{ink} Ramsey Cayley graphs on the symmetric groups\par}
+\vspace{16pt}
+{\normalsize Project coordinated by Bangzhu Li\par}
 \vspace{8pt}
-{\large Joint encoding of translates in permutation groups\par}
-\vspace{11pt}
-{\normalsize Project coordinated by Bangzhu Li}
+{\normalsize 17 December 2026\par}
 \end{center}
+\vspace{10pt}
 \begin{abstract}
 Colour each inverse pair of nonidentity permutations independently
 and uniformly with one of two colours, using one bit for each involution.
@@ -62,8 +60,9 @@ on points. An adaptive projection inequality converts local records
 into a bound on the number of tuples. We use Gupta's quantitative
 structure theorem for approximate groups. A Lean~4 formalisation
 includes its application and both the random and deterministic
-conclusions. The project used generative AI extensively in mathematical
-discovery, writing and formalisation.
+conclusions. Bangzhu Li credits GPT-6.3 Astra Pro with discovering
+the new arguments, writing this paper and developing the project's
+Lean formalisation.
 \end{abstract}
 
 \section{The problem and the result}
@@ -1020,11 +1019,12 @@ instructions for reproducing these checks in \texttt{VERIFICATION.md}.
 
 \paragraph{Provenance.}
 Bangzhu Li coordinated the project and selected research directions.
-OpenAI's ChatGPT and Codex were used extensively for mathematical
-discovery, counterexample searches, checking, writing and Lean
-formalisation. The present text makes no claim of independent human
-verification or priority. The repository documents the scope of the
-checks and the external dependencies.
+Li attributes the new proof arguments, the manuscript and the project's
+Lean code to GPT-6.3 Astra Pro. The work used OpenAI's ChatGPT and
+Codex for proof search, counterexample searches and automated checks.
+The present text makes no claim of independent human verification or
+priority. The repository documents the scope of the checks and the
+external dependencies.
 
 \begin{thebibliography}{9}
 \bibitem{BT}
