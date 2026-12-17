@@ -1,0 +1,33 @@
+name: Rebuild and replay the closed Lean theorem
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  theorem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check input integrity
+        run: python3 scripts/check.py
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Gupta and the linked proof, audit the type and replay its export
+        env:
+          LEAN_NUM_THREADS: "2"
+        run: |
+          set -eo pipefail
+          python3 -u scripts/verify.py --work "$RUNNER_TEMP/ramsey" 2>&1 | tee "$RUNNER_TEMP/build.txt"
+      - name: Preserve the build transcript
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-transcript
+          path: ${{ runner.temp }}/build.txt
+          if-no-files-found: ignore

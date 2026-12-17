@@ -1,0 +1,7 @@
+S2 |A|=2 sets=1 orbits=1 bad=2/2
+S3 |A|=2 sets=15 orbits=4 bad=16/16
+S3 |A|=3 sets=20 orbits=4 bad=16/16
+S3 |A|=4 sets=15 orbits=4 bad=2/16
+S4 |A|=2 sets=276 orbits=16 bad=65536/65536
+S4 |A|=3 sets=2024 orbits=16 bad=65536/65536
+S4 |A|=4 sets=10626 orbits=16 bad=65536/65536

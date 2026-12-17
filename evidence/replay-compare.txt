@@ -1,0 +1,21 @@
+Lean 4.34.0, empty kernel environment, trust level 0
+axiom propext
+axiom Quot.sound
+axiom Classical.choice
+5000 checked through ENat.natCast_ne_top._simp_1
+5107 checked through SymmetricRamseyTarget
+10000 checked through Real.instIntCast
+15000 checked through Ramsey.High.build._proof_3
+20000 checked through Prod.pseudoEMetricSpaceMax._proof_3
+25000 checked through _private.Mathlib.Order.ConditionallyCompleteLattice.Finset.0.Finset.sup_eq_ciSup.match_1_1
+30000 checked through Prod.mk_eq_zero
+35000 checked through InnerProductSpace.toDual
+39200 checked through BGT.theorem11Quasipoly
+39308 checked through Ramsey.Gupta.linked_global_word_box
+39310 checked through Ramsey.alon_symmetric
+PASS 39310 checked declarations, 5203536 expressions
+Ramsey.alon_symmetric : SymmetricRamseyTarget
+PASS axiom type propext
+PASS axiom type Classical.choice
+PASS axiom type Quot.sound
+PASS target body definitional equality in reference environment

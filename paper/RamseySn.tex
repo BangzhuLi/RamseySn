@@ -1,0 +1,1060 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor,fancyhdr,array}
+\definecolor{ink}{RGB}{20,49,71}
+\definecolor{accent}{RGB}{0,99,102}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Ramsey Cayley graphs on the symmetric groups},
+pdfauthor={RamseySn project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textit{Ramsey Cayley graphs on the symmetric groups}}
+\fancyhead[R]{\small\color{ink}Research preprint}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\D}{\Delta}
+\newcommand{\Sn}{S_n}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ot}{\mathcal O}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\polylog}{\operatorname{polylog}}
+\newcommand{\whp}{\text{with high probability}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{accent} RAMSEYSN PROJECT \quad / \quad PREPRINT \quad / \quad 17 DECEMBER 2026}\par
+\vspace{12pt}
+{\LARGE\bfseries\color{ink} Ramsey Cayley graphs on the symmetric groups\par}
+\vspace{8pt}
+{\large Joint encoding of translates in permutation groups\par}
+\vspace{11pt}
+{\normalsize Project coordinated by Bangzhu Li}
+\end{center}
+\begin{abstract}
+Colour each inverse pair of nonidentity permutations independently
+and uniformly with one of two colours, using one bit for each involution.
+We prove that with high probability every subset of \(S_n\) whose
+nontrivial differences have the same colour has size \(O(\log(n!))\).
+This gives the symmetric-group case of Alon's conjecture on Ramsey
+Cayley graphs. The main step is to count the possible centres of a
+cover by right translates of a common set of permutations. We encode
+the centres jointly, using sampled differences to recover their action
+on points. An adaptive projection inequality converts local records
+into a bound on the number of tuples. We use Gupta's quantitative
+structure theorem for approximate groups. A Lean~4 formalisation
+includes its application and both the random and deterministic
+conclusions. The project used generative AI extensively in mathematical
+discovery, writing and formalisation.
+\end{abstract}
+
+\section{The problem and the result}
+All logarithms are to base two unless denoted by \(\ln\).
+Permutations act on the left and are composed from right to left.
+For \(n\ge2\) write
+\[
+ N=n!,\qquad L=\log N,\qquad \ell=\floor L,\qquad
+ T=\floor{\log\ell},\qquad \tau=\floor{\log n}+2 .
+\]
+Thus \(L\asymp n\tau\). For a subset \(A\) of a group let
+\(\D(A)=A^{-1}A\). Assign independent fair bits to the orbits of
+\(g\mapsto g^{-1}\) on \(\Sn\setminus\{1\}\). Join \(a\ne b\) if
+the bit at \(a^{-1}b\) is one. The bad event for \(A\) is that
+\(\D(A)\setminus\{1\}\) is monochromatic, in either colour.
+
+\begin{theorem}\label{th:main}
+There is a positive integer \(C_0\) such that for every integer
+\(C\ge C_0\) and all sufficiently large \(n\) depending on \(C\),
+writing \(m=C\ell\), we have
+\[
+  \Prb\big(\exists A\subseteq S_n:\ |A|\ge m,\ A\text{ is bad}\big)
+  \le 4(m+3)\,2^{-\floor{m/8}} .
+\]
+In particular there is a positive integer \(C_1\) such that for
+every \(n\ge2\) some undirected Cayley graph on \(S_n\) has both
+clique number and independence number at most \(C_1\ell\).
+\end{theorem}
+
+A bad set is a clique or an independent set. Each inversion-invariant
+colouring occurs with the same probability, since a colouring is
+specified by one bit per orbit. The deterministic conclusion answers
+Schildkraut's Question~12.7 \cite{Sch}.
+
+\paragraph{Where the extra logarithm enters.}
+For a general group of order \(N\), Conlon, Fox, Pham and Yepremyan
+\cite[Theorem~1.1]{CFPY} give the random upper bound
+\(O(\log N\log\log N)\). This order can be attained on elementary
+abelian 2-groups. Their counting theorem \cite[Theorem~1.2]{CFPY}
+bounds the number of \(m\)-sets with \(|\D(A)|\le jm\) by
+\(N^{O(j+\log m)}(O(j))^m\), applying inversion to exchange the
+two conventions for differences. For bounded \(j\), the exponent
+of the first factor allows a cost of order \(L\log m\) bits,
+whereas a set with only \(O(m)\) differences provides only \(O(m)\)
+independent constraints. At \(m=C\ell\) this count is too large.
+
+We first restrict the ambient set, using the action of \(S_n\) on
+\(n\) letters. In this paper a \emph{container} is simply a prescribed
+set of permutations in which a target can lie.
+\begin{theorem}\label{th:container}
+For all sufficiently large \(n\) and integers \(1\le j\le\tau^2\) there
+is a family \(\Y_j\) of at most \(2^{a j\ell}\) subsets of \(\Sn\),
+each of size at most \(n^5\), where \(a\) is absolute. Every nonempty
+\(A\subseteq\Sn\) with \(\abs A\le n^{3/2}\) and
+\(\abs{\D(A)}\le j\abs A\) lies in a member of \(\Y_j\).
+\end{theorem}
+The family is fixed before any colouring. Its definition may involve
+exhaustive search. A version for \(m\le n^2\) with size bound \(n^7\)
+follows from the same estimates. In the application we need only
+\(m=C\ell\) and \(j\le 128T\).
+
+\paragraph{Why encode the translates jointly?}
+Starting from Gupta's theorem \cite[Theorem~1.1(1)]{Gupta}, we
+construct a dictionary \(D\) and a cover by sets \(Da_i\). While the dictionary
+has a short description, the number \(s\) of centres can greatly
+exceed \(j\). Listing all the centres would cost about \(sL\) bits.
+We prove that the tuple of centres chosen \emph{inside} the target set
+has only \(2^{O(jL)}\) possibilities. Their inverse images at an output
+letter are the coordinates of an adaptive code. A typical local record
+does not give any sampled permutation in full.
+
+\paragraph{Why a container can help.}
+Uniformly listing all short subsets of all eligible targets is too
+expensive. For \(m=C\ell\), take an elementary abelian group \(H\)
+generated by \(\ceil{\log m}\) disjoint transpositions and fix
+\(B_0\subset H\) of size \(m-z\), where \(z>C/3\) is a fixed integer.
+For every \(z\)-set \(X\) outside \(H\),
+\[
+ \abs{\D(B_0\cup X)}\le |H|+2z(m-z)+z^2\le(2+2z)m .
+\]
+The logarithm of the number of such \(X\) is \(zL-O_z(1)>m/3\)
+eventually. We pay for the doubling parameter in the container count
+and choose a witness inside an individual target only when needed.
+
+\paragraph{Proof outline.}
+Section~\ref{sec:structure} counts the possible dictionaries.
+Sections~\ref{sec:adaptive}--\ref{sec:records} bound the number of
+tuples of centres for a fixed dictionary. Section~\ref{sec:prob}
+uses the resulting containers in two ways. At bounded doubling we
+count a smaller witness inside a container. At intermediate doubling we
+count the target itself there. At large doubling the ambient count
+in Appendix~\ref{app:count} already suffices.
+
+\section{Finding a common dictionary}\label{sec:structure}
+Throughout the structural argument \(m=|A|\ge1\) and
+\(\abs{\D(A)}\le jm\). Products of subsets always have the indicated
+order.
+
+\begin{lemma}\label{lem:popular}
+In any finite group there are symmetric sets \(R,Z_0\) containing
+the identity and \(X\subseteq A\) such that
+\[
+ A\subseteq RX,\quad |X|\le4j^3,\quad R^2\subseteq Z_0R,\quad
+ Z_0\subseteq R^3,\quad |Z_0|\le129j^{10},\quad
+ |R^4|\le256mj^{15}.
+\]
+\end{lemma}
+\begin{proof}
+Put \(\rho=(2j)^{-1}\), \(f(g)=m^{-1}\#\{(a,b)\in A^2:ab^{-1}=g\}\),
+and \(S=\{g:f(g)\ge\rho\}\). We have \(\sum f=m\), \(0\le f\le1\),
+and \(\sum f^2\ge m/j\), since \(ab^{-1}=cd^{-1}\) is equivalent
+to \(c^{-1}a=d^{-1}b\) and Cauchy--Schwarz applies on \(\D(A)\).
+The contribution to the second moment off \(S\) is at most \(\rho m\).
+Thus \(|S|\ge m/(2j)\), \(S=S^{-1}\), \(1\in S\).
+
+For \(i\ge1\) we claim
+\begin{equation}\label{eq:power}
+ |S^i|(\rho m)^i\le m^2(jm)^{i-1},\qquad |SA|\le mj/\rho .
+\end{equation}
+Fix one factorisation \(s_1\cdots s_i\) for each product in \(S^i\).
+Write \(s_k=a_kb_k^{-1}\) in all possible ways. The record
+\((a_1,b_1^{-1}a_2,\ldots,b_{i-1}^{-1}a_i,b_i)\)
+determines the product and therefore the chosen factorisation. Starting
+with \(a_1\), use \(b_k=s_k^{-1}a_k\) to recover the representations.
+For \(sa\in SA\) fix \(s,a\) and use \((a_1,b_1^{-1}a)\) instead.
+These injections prove \eqref{eq:power}.
+
+Take a maximal disjoint family of \(Sx\) with \(x\in X\subseteq A\).
+Then \(A\subseteq S^2X\) and \(|X|\le|SA|/|S|\le4j^3\).
+Similarly, maximal disjoint \(zS\), \(z\in Z\subseteq S^4\), give
+\(S^4\subseteq ZS^2\) and \(|Z|\le |S^5|/|S|\le64j^{10}\).
+Set \(R=S^2\) and \(Z_0=Z\cup Z^{-1}\cup\{1\}\).
+The last bound follows from \eqref{eq:power} at \(i=8\).
+\end{proof}
+
+\paragraph{The external structure input.}
+Apply Gupta \cite[Theorem~1.1(1) and \S2.2]{Gupta}, specifically
+version~2, to \(R\) with \(K=129j^{10}\). We use precisely the following
+consequence for an ordinary group. We obtain nonempty \(P\subseteq R^4\),
+a finite set \(W\), and a rank \(r\) satisfying
+\begin{equation}\label{eq:gupta}
+ R\subseteq WP,\qquad r+\log(2|W|)\le c_0(\log(2j))^{d_0}
+\end{equation}
+for absolute \(c_0,d_0\). The latter bound follows by inserting
+\(K=129j^{10}\) in the polylogarithmic rank and quasipolynomial
+covering bounds. The only internal structure of the coset
+nilprogression that we need is the following word description.
+There are a subgroup \(I\le S_n\), elements \(v_i\in N_{S_n}(I)\)
+and positive real numbers \(N_i\) for \(1\le i\le r\) such that
+\[
+ P=\{w(v)h:h\in I,\ \#_i(w)\le N_i\ \text{for every }i\}.
+\]
+Here \(w\) ranges over all words in the indexed generators and
+their inverses. The count \(\#_i(w)\) combines both signs of formal
+index \(i\), even when generator values coincide. In
+\(G_0=\langle I,v_1,\ldots,v_r\rangle\) the subgroup \(I\) is normal,
+and \(P\) is the full preimage of the corresponding word progression
+in \(G_0/I\). In particular \(I\subseteq P\). Inverting a word
+preserves all its budgets and
+\((wh)^{-1}=w^{-1}(wh^{-1}w^{-1})\), so \(P=P^{-1}\).
+Inverting the cover now gives \(R\subseteq PW^{-1}\).
+\begin{lemma}\label{lem:kernels}
+For every fixed \(d>0\), the number of subgroups of \(S_n\) of order
+at most \(n^d\) is \(2^{O_d(n\log n)}\) or less.
+\end{lemma}
+\begin{proof}
+We first give two counts for a fixed abstract group \(F\) of order \(h\).
+
+\emph{Subgroups of fixed index.}
+Put \(D=\lfloor\log h\rfloor\). Every subgroup \(H\le F\) of index
+\(v\) has at least \((|H|/2)^D\) ordered generating \(D\)-tuples.
+Indeed, while the generated subgroup is proper in \(H\), choose the
+next term outside it. At least half of \(H\) is available, and the
+generated order at least doubles. After reaching \(H\), allow arbitrary
+terms of \(H\). If the process had not reached \(H\) by step \(D\),
+then \(|H|\ge 2^{D+1}>h\). The sets of generating tuples for distinct
+\(H\) are disjoint. Consequently the number of subgroups of index \(v\)
+is at most
+\[
+       h^D/(h/(2v))^D=(2v)^D\le 2^{vD}\le h^v .
+\]
+
+\emph{Labelled actions.}
+There are at most \(n!2^n h^n\) actions of \(F\) on \(n\) letters.
+Specify an ordered composition \(n=\sum_i v_i\) of orbit sizes,
+a stabiliser of index \(v_i\) for each orbit, and a labelling of the
+disjoint union of their coset spaces. The stabiliser choices cost at
+most \(\prod_i h^{v_i}=h^n\).
+
+It remains to count the abstract types occurring in \(S_n\) up to
+order \(n^d\). Grow any such group from the identity by adjoining
+one generator at a time, retaining only strict inclusions. There are
+at most \(d\log n\) steps. Consider one step \(J\le K=\langle J,y\rangle\)
+of index \(v=[K:J]\), given the abstract group \(J\).
+
+If \(v>\sqrt n\), specify an embedding of \(J\) in \(S_n\) by the
+labelled-action bound and then a permutation \(y\). This determines the
+abstract type of \(K\) at cost \(O_d(n\log n)\) bits. There are at most
+\(2d\) such steps because the indices multiply to at most \(n^d\).
+
+If \(v\le\sqrt n\), choose a left transversal \(t_1,\ldots,t_v\) of
+\(J\) in \(K\), and identify \(t_i x\) with \((i,x)\) for \(x\in J\).
+Fix a generating list for the abstract \(J\) of length at most
+\(\log |J|\). For each generator \(g\) on this list and for \(g=y\),
+record for every \(i\) the pair \((j,z)\) defined by \(gt_i=t_jz\).
+The resulting permutation sends \((i,x)\) to \((j,zx)\).
+These permutations generate the left regular representation of \(K\).
+Hence the records determine its abstract type. This costs
+\(O_d(\sqrt n\log^2 n)\) bits per step.
+
+Summing over both kinds of step, including their indices and the length
+of the chain, costs \(O_d(n\log n)\) bits. Finally apply the
+labelled-action bound to each abstract type. Every subgroup in question
+occurs as an image, proving the lemma.
+\end{proof}
+
+For \(m\le n^{3/2}\) and \(j\le\tau^2\), eventually
+\(|P|\le256mj^{15}\le n^2\). To describe \(P\), record \(I\), the rank \(r\), the
+\(r\) lifts in \(\Sn\) and the integer parts of the budgets, truncated
+at \(|P|\). Indeed a shortest permitted word for a quotient value has
+distinct prefix values in the quotient, since a repeated value permits
+a deletion. Every prefix is permitted, so the length is at most
+\(|P|/|I|-1\). Evaluate all allowed words and right multiply by \(I\).
+This recovers \(P\) without recording \(G_0\). Since
+\((\log(2j))^{d_0}=O(j)\), Lemma~\ref{lem:kernels} gives at most
+\(2^{O(jL)}\) choices of
+\[
+ D=PP^{-1},\qquad |D|\le n^4 .
+\]
+We make no linear bound on \(|W|\).
+
+From \(A\subseteq PW^{-1}X\) partition \(A\) into nonempty pieces
+\(A_l\), each in one right translate of \(P\), and choose one
+\(a_l\in A_l\). We have
+\begin{equation}\label{eq:pieces}
+ A=\bigsqcup_{l=1}^s A_l,\quad s\le4j^3|W|,\qquad
+ b=d_ba_l\quad(b\in A_l),\qquad d_b=ba_l^{-1}\in D .
+\end{equation}
+No centre is required to normalise \(I\) or \(D\).
+
+\section{A finite adaptive projection inequality}\label{sec:adaptive}
+For fixed projections, Shearer's inequality \cite{CFGS} and the
+uniform cover inequality of Bollob\'as and Thomason \cite{BT} relate
+the size of a set to the sizes of its coordinate projections.
+Here the coordinates revealed by a record may depend on the word
+being encoded. The decoder must recover the choice of coordinates
+as well as their values. We give a direct multiplicative proof.
+
+\begin{lemma}\label{lem:adaptive}
+Fix an integer \(m\ge1\). Encode a finite nonempty set \(\Omega\) injectively by words \(v(x)\)
+of length \(d\). For each index \(\alpha\) in a finite set and each
+\(x\), send a binary record of length \(l_\alpha(x)\) in a prefix-free
+code for that index. The record must determine a set
+\(T_\alpha(x)\subseteq[d]\) and \(v(x)\) on this set. Suppose each
+coordinate belongs to at least \(m\) sets on every \(x\). Then
+\[
+ m\log|\Omega|\le
+ \frac{1}{|\Omega|}\sum_{x\in\Omega}\sum_\alpha l_\alpha(x).
+\]
+\end{lemma}
+\begin{proof}
+Write \(N_i(x)\) for the number of words with the same first \(i\)
+letters as \(v(x)\), and \(c_i(x)=N_{i-1}(x)/N_i(x)\) for
+\(1\le i\le d\). Each factor is at least one and their product is
+\(|\Omega|\). For a set \(F\) of words agreeing on \(T\), we have
+\begin{equation}\label{eq:fibre}
+ \sum_{x\in F}\prod_{i\in T}c_i(x)\le |\Omega|.
+\end{equation}
+Indeed the same bound holds inside any prefix class, with that class's
+size on the right, when all selected positions come after its prefix.
+Induct on \(|T|\), the empty case being immediate. For \(i=\min T\),
+split into classes of length \(i-1\). In each such class \(B\), members
+of \(F\) lie in a single child \(B'\) if any occur. The induction
+bound in \(B'\) for the later factors is \(|B'|\). Multiplication
+by the common factor \(|B|/|B'|\) gives \(|B|\). Summing proves
+\eqref{eq:fibre}.
+
+Apply \eqref{eq:fibre} separately to the fibre of every record and
+use Kraft's inequality, which follows by counting extensions to the
+longest code length. For each \(\alpha\),
+\[
+ \sum_x 2^{-l_\alpha(x)}
+       \prod_{i\in T_\alpha(x)}c_i(x)\le|\Omega|.
+\]
+By arithmetic--geometric mean the product over \(x\) of these
+summands is at most one. Multiplying over all \(\alpha\), the
+coordinate factors alone have product at least
+\(|\Omega|^{m|\Omega|}\). Taking logarithms gives the assertion.
+\end{proof}
+
+If a public record has at most \(2^H\) possible values, fix it and
+apply the lemma within each nonempty class. A total local length
+bound \(mB_0\) per sample gives at most \(2^{H+B_0}\) samples.
+The selection itself is part of what must be recovered. For example,
+selecting just the zero positions of a binary word reveals a string
+of zeros whose values convey no information beyond the selection.
+
+\section{Counting tuples of centres}\label{sec:joint}
+\begin{proposition}\label{prop:joint}
+Fix \(D\subseteq\Sn\), \(|D|\le n^6\), and integers \(1\le m\le n^2\),
+\(1\le j\le\tau^2\), \(s\ge1\). Suppose that
+\begin{equation}\label{eq:B}
+ B=\max(2,\tau,j,s),\qquad \log B\le c_*(\log(2\tau))^{d_*}
+\end{equation}
+for fixed constants \(c_*,d_*>0\).
+Consider ordered tuples \((a_1,\ldots,a_s)\) admitting some \(m\)-set
+\(A\) with \(\abs{\D(A)}\le jm\) and a partition
+\(A=\bigsqcup_{l=1}^s A_l\) with \(a_l\in A_l\subseteq Da_l\).
+There are at most \(2^{O(jL)}\) such tuples, uniformly
+in these parameters.
+\end{proposition}
+
+For each tuple fix one witness and all its auxiliary choices, breaking
+ties in predetermined orders. Our alphabet at output letter \(y\)
+is a column
+\[
+ v_y=(a_1^{-1}y,\ldots,a_s^{-1}y).
+\]
+These columns identify the tuple. We describe the public information
+and the local records for Lemma~\ref{lem:adaptive}. Uniformly in
+\eqref{eq:B}, \(B^a=n^{o(1)}\) and \((\log B)^a=o(\tau)\) for every
+fixed \(a>0\). All subsequent assertions hold for sufficiently large
+\(n\).
+
+\subsection{Separating light and heavy fibres}
+For input \(x\) and output \(y\), set
+\[
+ F_{xy}=\{b\in A:bx=y\},\qquad w_{xy}=|F_{xy}|,\qquad
+ \sum_xw_{xy}=\sum_yw_{xy}=m.
+\]
+Choose
+\[
+ q=B^4,\quad u_0=\ceil{m/B^7},\quad
+ p=\min(1,B^{12}/m),\quad U=\ceil{100\tau/p}.
+\]
+A fibre is heavy if \(w_{xy}\ge u_0\). Partition the inputs into
+\(q\) numbered blocks \(S\), allowing empty blocks, so that
+\begin{equation}\label{eq:balance}
+ v_{Sy}:=\sum_{\substack{x\in S\\w_{xy}<u_0}}w_{xy}
+ \le 2m/q\qquad\text{for all } S,y .
+\end{equation}
+Here \(v_{Sy}\) is an integer weight, distinguished from the column
+\(v_y\) by the block index. If \(m\le B^7\) every positive fibre is
+heavy, and we omit the light records entirely. Otherwise set
+\(u=u_0\le2m/B^7\) and assign inputs independently and uniformly.
+For fixed \(S,y\) the product of \(1+w_{xy}/u\) over its light
+inputs has expectation at most \(\exp(m/(qu))\), by independence.
+It is at least \(2^{v_{Sy}/u}\), since \(1+z\ge 2^z\) on
+\([0,1]\). The probability of failure is at most
+\(\exp(-(2\ln2-1)m/(qu))\). As \(m/(qu)\ge B^3/2\), a union bound
+over \(qn\) pairs proves \eqref{eq:balance}. Fix this partition before
+sampling any differences.
+
+\subsection{One set of sampled differences}
+For \(J\subseteq[s]\) write \(A_J=\bigcup_{l\in J}A_l\).
+There exists \(\Gamma\subseteq\D(A)\), \(d=|\Gamma|\), satisfying
+the following requirements simultaneously.
+\begin{enumerate}
+\item \(d\le10pjm\).
+\item For each heavy \(F=F_{xy}\) of size \(w\) and every \(J\)
+with \(0<|F\cap A_J|\le w/2\), at least \(pw/4\) distinct labels
+in \(\Gamma\) have the form \(b^{-1}c\) with
+\(b\in F\cap A_J,\ c\in F\setminus A_J\). All these labels fix \(x\).
+\item For every such heavy fibre, every \(J\) with
+\(|F\cap A_J|>w/2\), and each \(i\in[s]\), at least \(pw/4\)
+distinct labels \(a_i^{-1}b\) with \(b\in F\cap A_J\) are in
+\(\Gamma\).
+\item For every \(v=v_{Sy}\ge U\) and each \(i\), at least \(pv/2\)
+distinct labels \(a_i^{-1}b\) with \(b\in A,\ b^{-1}y\in S\)
+are in \(\Gamma\).
+\end{enumerate}
+
+If \(p=1\) take all differences. Otherwise include each directed
+difference independently with probability \(p\). For the second
+requirement fix one \(b\) and vary \(c\), obtaining at least \(w/2\)
+distinct candidates. For the third, left multiplication is injective.
+For the fourth, \(b^{-1}y\) is unique, so there are at least \(v\)
+candidates. In particular these counts also justify the case \(p=1\).
+
+For \(z\) candidates, a binomial count \(M\) satisfies
+\(\Prb(M<k)\le 2^k(1-p/2)^z\), by taking the moment \(2^{-M}\).
+With \(k=\ceil{pw/4}\) this is at most
+\(2\exp(-(1-\ln2)pw/4)\) for the two heavy requirements, and
+with \(k=\ceil{pv/2}\) it is at most
+\(2\exp(-(1-\ln2)pv/2)\) for the light one. We have \(pu_0\ge B^5\)
+when \(p<1\). There are at most \(n^2(1+s)2^s\) heavy constraints
+and \(qns\) light ones, with \(pU\ge100\tau\). Their total failure
+probability tends to zero. Also
+\(\E 2^d\le(1+p)^{jm}\), so the first failure probability tends to
+zero since \(pjm=jB^{12}\). This proves simultaneous existence.
+In particular, a cut may be chosen \emph{after} seeing the sample.
+
+\subsection{What the public record contains}
+Number the sample \(g_1,\ldots,g_d\). Record the input partition,
+\(d\), and two tables, using empty entries when no witness exists.
+\begin{itemize}
+\item In row \(i\) and column \(\lambda\), if \(a_i g_\lambda=b\in A_l\),
+write \((l,d_b)\).
+\item For \((\lambda,l,k)\), if \(b^{-1}c=g_\lambda\) for some
+\(b\in A_l,c\in A_k\), choose any one such pair and write
+\((d_b,d_c)\).
+\end{itemize}
+Each dictionary element is given by its index in \(D\). We do not
+transmit the \(g_\lambda\). For every nonempty pair entry, whenever
+\(g_\lambda x=x\) we have
+\begin{equation}\label{eq:transport}
+ d_ba_lx=bx=cx=d_ca_kx,\qquad a_kx=d_c^{-1}d_ba_lx.
+\end{equation}
+The chosen pair may lie outside a fibre that certified the existence
+of the entry. Its endpoints have the same piece indices, and the
+equation still holds. This is why arbitrary choices of representatives
+are safe in a noncommutative group.
+
+Write \(\nu=\ceil{\log n}\). As \(d\le10jB^{12}\), the number of
+public bits is at most
+\[
+ O\big(n\log(2B)+ds^2(\tau+\log(2B))+\log(2jm)\big)=o(L).
+\]
+Both tables are rectangular. This cost includes the piece indices
+of all sampled row entries. No separate list of the \(m\) piece
+memberships is needed.
+
+\subsection{Simultaneous merging of heavy fibres}\label{sec:merge}
+Fix \(x\) and one dyadic band \(h=2^a u_0\le m\), \(a\ge0\),
+with \(h\le w_{xy}<2h\). At most \(m/h\) fibres are in this band.
+A list of sample indices defines a graph on \([s]\). For each listed
+index add every edge of its nonempty pair entries, in either direction.
+
+\begin{lemma}\label{lem:merge}
+There is one list of \(O((jm/h)\log^2(2B))\) indices whose labels
+fix \(x\), such that for every fibre in the band some component
+\(J_y\) carries strictly more than half of that fibre.
+\end{lemma}
+\begin{proof}
+Start with singleton components. A fibre is unresolved if no component
+carries a strict majority. For each unresolved fibre and each component
+meeting it, the second sampling requirement gives at least \(ph/4\)
+indices joining it to a different component meeting that same fibre.
+The eligible indices fix \(x\). There are at most \(sm/h\le B^8\)
+such demands. If any demand exists, \(d>0\), and each demand is hit
+by a fraction at least \(h/(40jm)\) of all indices.
+
+For completeness, let \(D_0=\ceil{40jm/h}\), \(r=\ceil{\log B}\).
+Repeatedly choose an index meeting at least a \(1/D_0\) fraction
+of the remaining demands, by averaging. Each group of \(D_0\)
+choices at least halves the number remaining, since
+\((1-1/D_0)^{D_0}\le e^{-1}\). Thus \(D_0(8r+1)\) choices suffice
+in one round. Stop early if none remain. Every index used hits a demand.
+
+For each previously unresolved fibre, every new component meeting
+it contains at least two old components meeting it. Their number
+therefore at least halves. A majority, once attained, is preserved.
+After at most \(r\) rounds all fibres have a majority. For \(s=1\)
+the empty list suffices.
+\end{proof}
+
+Fix one such list per \(x,h\). For each heavy \(y\) fix a seed
+\(\lambda_y\) with \(a_1g_{\lambda_y}=b\in F_{xy}\cap A_{J_y}\),
+using the third requirement. Given \(x,y\) and this index, row one
+gives \((l,d_b)\), hence \(a_lx=d_b^{-1}y\). The component of \(l\)
+is recoverable from the list. Propagating \eqref{eq:transport} along
+a fixed spanning tree recovers all \(a_kx\) for \(k\in J_y\).
+All paths are consistent with the true images. Neither the location
+of the majority nor the fact that a chosen label fixes \(x\) needs
+to be separately certified to the decoder.
+
+\section{Local records and the bit count}\label{sec:records}
+For \(x\in[n]\) and \(1\le u\le m\) the heavy record selects
+\(Y_{x,u}\). For a numbered block \(S\) and \(1\le u\le\floor{2m/q}\)
+the light record selects \(V_{S,u}\), where
+\[
+ Y_{x,u}=\{y:w_{xy}\ge\max(u,u_0)\},\qquad
+ V_{S,u}=\{y:v_{Sy}\ge u\}.
+\]
+These indices are fixed within a public class. Every \(y\) is selected
+exactly \(m\) times, since its multiplicity is
+\(\sum_{x:w_{xy}\ge u_0}w_{xy}+\sum_S v_{Sy}=m\), by
+\eqref{eq:balance}. The same formula holds if the light part is omitted.
+
+Each record begins with the number of selected letters, followed by
+the letters and their exact weights in decreasing weight order, breaking
+ties by the letter. At most \((n+2)m\) records and \(nm\) selected
+occurrences cost \(O(nm\tau)\) bits in total, including empty records,
+since \(m\le n^2\). We now show how to supply all \(s\) inverse images
+for each selected letter without paying a factor \(s\) in the leading
+term.
+
+\subsection{A first-use rule}
+Consider a fixed sequence of nodes with nonincreasing positive integer
+weights \(w_z\). A node has a set \(E_z\) of keys in a finite universe
+\(\mathcal K\). The sets are determined from the header. Each key has
+a fixed value, and all keys at a node have the same value, namely the
+desired output. Suppose \(|E_z|\ge\gamma w_z\) with \(\gamma>0\).
+
+For threshold \(u\), start with an empty key table and visit the prefix
+with \(w_z\ge u\). If \(E_z\) meets the table, read the value of its
+least known key. Otherwise read a literal of \(\nu\) bits. In both cases
+enter the value for every key in \(E_z\). The decision uses only key
+sets and previously processed nodes. It consumes no flag bit.
+An induction on the prefix shows that this decodes the values and
+leaves any appended bit string untouched.
+
+Across all thresholds the literal count is at most
+\begin{equation}\label{eq:charge}
+ \sum_{z\text{ literal in the full sequence}}w_z
+ \le |\mathcal K|/\gamma.
+\end{equation}
+Indeed literal positions agree with those of the full sequence
+restricted to the prefix, even though each record starts afresh.
+The full-sequence literal nodes use disjoint fresh key sets.
+The key sets must be identical each time a node occurs.
+
+\subsection{Heavy records}
+For each band represented in \(Y_{x,u}\) send its list from
+Lemma~\ref{lem:merge}, prefixed by its length. Send one seed per
+selected letter. For a given tuple fix one list per \((x,h)\)
+and one seed per heavy \((x,y)\) before taking thresholds.
+The weights determine the bands. Send bands in increasing order
+and seeds in the order of the selected letters. A list length
+uses a fixed width for integers from zero to \(D_0(8r+1)r\)
+with \(D_0,r\) as in Lemma~\ref{lem:merge}. Every list
+has length at most \(B^{O(1)}\) by \(m/h\le B^7\), and so each index
+or length costs \(O(\log(2B))\) bits. For fixed \(x\), a band appears
+at fewer than \(2h\) thresholds, and there are \(O(\log(2B))\) bands.
+Hence the graph information per \(x\) costs at most
+\[
+ \sum_h 2h\,O\big((jm/h)\log^3(2B)\big)
+       =O(jm\log^4(2B)).
+\]
+The seeds cost \(O(m\log(2B))\) more per \(x\).
+
+At each selected \(y\), use only its own band to recover the images
+in \(J_y\) as in Section~\ref{sec:merge}. Visit rows \(i=1,\ldots,s\).
+The keys at \((i,y)\) are all \(\lambda\) such that row \(i\) has
+entry \((l,d_b)\) at \(\lambda\), with \(l\in J_y\) and \(d_ba_lx=y\).
+The third sampling requirement gives at least \(pw_{xy}/4\) keys.
+For all of them,
+\[
+             g_\lambda x=a_i^{-1}b x=a_i^{-1}y .
+\]
+Thus the key value is fixed while \(x\) is fixed. The ordered nodes
+are prefixes of a common list as \(u\) varies, including ties. Apply
+\eqref{eq:charge} with \(|\mathcal K|=d\) and \(\gamma=p/4\).
+The total heavy literal cost is at most \(4nd\nu/p\).
+
+\subsection{Light records}
+For every record with index \(S,u\), first send \(a_lx\) for all
+\(x\in S\) and all \(l\). Across all such records this costs at most
+\(2nsm\nu/q\). When \(v_{Sy}<U\) send all \(s\) inverse images of
+\(y\) literally. A pair \(S,y\) of this kind occurs at most \(U\)
+times, at total cost at most \(qnUs\nu\).
+
+For \(v_{Sy}\ge U\), use keys \((\lambda,x)\) where \(x\in S\),
+row \(i\) has entry \((l,d_b)\) at \(\lambda\), and \(d_ba_lx=y\).
+We may use all such entries, including heavy ones. There are at least
+\(pv_{Sy}/2\) keys by the fourth sampling requirement, each with
+value \(g_\lambda x=a_i^{-1}y\). Including \(x\) in the key matters
+because a permutation need not be constant on a block. Process these
+nodes before the small-weight literal tail. Again the ordered nodes
+form prefixes, so \eqref{eq:charge} with \(\gamma=p/2\) bounds the
+remaining literal cost by \(2nd\nu/p\), since \(\sum_S d|S|=nd\).
+
+\subsection{Closing the count}
+For a fixed public record and index, field widths are fixed in advance
+or follow from already decoded fields. Each variable list begins with
+its count, and the literal decisions are reproducible. Hence a legal
+bit string is parsed to a unique stopping point, independently of any
+suffix. The distinct strings form a prefix-free code. A record
+recovers the selected set and its columns even if another tuple
+produces the same record. The sampled permutations occur only in the
+proof of correctness.
+
+Divide the total local bit count by \(m\). Adding the public cost and
+applying Lemma~\ref{lem:adaptive}, the logarithm of the number of
+tuples is bounded by
+\begin{equation}\label{eq:budget}
+ o(L)+O\left(n\tau+nj\log^4(2B)+nj\tau+
+             \frac{ns\tau}{q}+\frac{qnUs\tau}{m}\right).
+\end{equation}
+Here we used \(d/p\le10jm\). The graph term is \(o(nj\tau)\), and
+\(s/q\le B^{-3}\). When \(p<1\),
+\[
+ qsU/m\le B^5(100\tau/B^{12}+1/m)=o(1).
+\]
+When \(p=1\) and \(m>B^7\), this ratio is at most
+\(B^5(100\tau+1)/m=O(B^{-1})\). For \(m\le B^7\) the last two terms
+can be deleted. This proves Proposition~\ref{prop:joint}.
+
+\begin{proof}[Proof of Theorem~\ref{th:container}]
+Use the dictionaries of Section~\ref{sec:structure}.
+The bound \(s\le4j^3|W|\) in \eqref{eq:pieces} implies \eqref{eq:B}
+by \eqref{eq:gupta}. For each admissible tuple take
+\[
+                       Y=\bigcup_{l=1}^s Da_l .
+\]
+Then \(A\subseteq Y\) and \(|Y|\le s n^4\le n^5\) eventually.
+The costs of choosing the dictionary and then the tuple are each
+\(O(jL)\). Summing over \(s\) and \(m\) costs a further \(O(\log n)\)
+bits. This proves the theorem with a single absolute \(a\), since
+\(L\le2\ell\). When \(m\le n^2\), one has \(|P|\le n^3\) eventually
+and uses Lemma~\ref{lem:kernels} with \(d=3\). Then \(|D|\le n^6\)
+and \(|Y|\le n^7\), as asserted.
+\end{proof}
+
+\section{From containers to a random Cayley graph}\label{sec:prob}
+For \(U\subseteq\Sn\) with \(|U|\ge2\), write \(o(U)\) for the number
+of inversion orbits in \(\D(U)\setminus\{1\}\). The exact probability
+and its useful upper bound are
+\begin{equation}\label{eq:bad}
+             2^{1-o(U)}\le2^{3/2-|\D(U)|/2}.
+\end{equation}
+An involution contributes one independent bit. A union bound on
+witnesses needs no independence between different witnesses.
+
+\begin{lemma}[Counting inside a small set]\label{lem:cfpy}
+Let \(Y\) be a finite subset of a group. For integers \(k,\lambda\ge1\)
+and \(64\lambda^2\le b\le 2^\lambda\), the number of \(b\)-sets
+\(W\subseteq Y\) with \(|\D(W)|\le kb\) is at most
+\begin{equation}\label{eq:local}
+                  |Y|^{\floor{b/\lambda}+512k\lambda^2}(96k)^b.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a target \(W\) and a set \(B\subseteq W\) of size
+\(\floor{b/\lambda}\ge b/(2\lambda)\). Sample each label of
+\(\D(W)\) independently with probability \(p=64\lambda^2/b\).
+The resulting set \(S\) has mean size at most \(64k\lambda^2\).
+For fixed \(x\in W\) the labels \(y^{-1}x\), \(y\in B\), are distinct.
+Write \(M_x\) for the number sampled among them. Then
+\[
+  \E 2^{-M_x}=(1-p/2)^{|B|}\le e^{-16\lambda},
+  \qquad \Prb(M_x<10\lambda)\le 2^{10\lambda}e^{-16\lambda}.
+\]
+The sum of these failure probabilities is at most
+\(2^{11\lambda}e^{-16\lambda}<1/2\), and the probability that
+\(|S|>256k\lambda^2\) is at most \(1/4\). Fix a successful sample.
+
+Record \(B\) by a list in \(Y\) and \(S\) by pairs from \(Y\)
+representing its labels, padding the latter list by repetitions to
+length \(256k\lambda^2\). The decoder removes repetitions and forms
+the set of all \(x\in Y\) having at least \(10\lambda\) representations
+as \(ys\) with \(y\in B,\ s\in S\). This set contains \(W\) and
+has size at most \(|B||S|/(10\lambda)\le32kb\). It has at most
+\(\binom{32kb}{b}\le (32ek)^b\le(96k)^b\) possible targets.
+Multiplication by the number of lists proves \eqref{eq:local}.
+\end{proof}
+
+\begin{lemma}\label{lem:sparse}
+If \(|A|=m\ge1\) in any group and \(r(r-1)\ge6m\), some
+\(W\subseteq A\) has \(|W|\le r\) and \(|\D(W)|\ge3m/4\).
+\end{lemma}
+\begin{proof}
+Begin with a singleton. If the current \(i\)-set has fewer than
+\(3m/4\) differences, each \(w\) in it has at least \(m/4\)
+choices \(a\in A\) giving a new \(w^{-1}a\). For some fixed \(a\)
+there are at least \(i/4\) such \(w\), giving distinct new differences.
+Then \(a\) lies outside the current set. Continuing to size \(r\)
+if necessary would add at least \(r(r-1)/8\) differences.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Write \(m=C\ell\), with \(C\) a fixed positive integer. We will choose
+the lower bound on \(C\) independently of \(n\). Eventually \(m\le n^{3/2}\) and \(128T\le\tau^2\). The constant \(a\)
+of Theorem~\ref{th:container} is fixed first. For sufficiently large
+\(n\) we have \(m\ge64\), \(C\le T\) and
+\(\log m\le 2T+1\), since \(\ell<2^{T+1}\).
+
+\paragraph{Counting inside the containers.}
+Use the auxiliary integer \(\lambda=960T\) in \eqref{eq:local}.
+For \(\ell\le b\le m\) and \(1\le k\le128T\), eventually
+\(64\lambda^2\le b\le 2^\lambda\). In a single container \(Y\)
+of size at most \(n^5\), we have \(|Y|\le2^{15T}\), using
+\(n\le\ell+1\). The exponent cost from the factor involving \(|Y|\)
+in \eqref{eq:local} is at most
+\[
+ 15T\left(\floor{b/\lambda}+512k\lambda^2\right)
+ \le b/64+\ell .
+\]
+Indeed \(15T/\lambda=1/64\), and the other term is \(O(T^4)=o(\ell)\)
+uniformly. Thus for \(1\le j\le128T\), the number of \(b\)-sets \(U\)
+with \(|\D(U)|\le kb\) lying in some container at layer \(j\)
+is at most
+\begin{equation}\label{eq:inside}
+       2^{aj\ell+b/64+\ell}(96k)^b .
+\end{equation}
+
+\paragraph{Counting in the whole group.}
+For \(j>128T\), apply \eqref{eq:global} with \(m\) vertices and
+doubling parameter \(j\). Since \(\log m\le2T+1\), an absolute
+constant \(c\) bounds the number of \(m\)-sets \(A\) with
+\(|\D(A)|\le jm\) by
+\[
+                 N^{c(j+T)}(2m)^{3m}.
+\]
+For instance \(c=100000\) works since
+\(\floor{\log m}+1\le4T\). If \(C\ge64c\), the first
+factor costs at most \(2\ell c(j+T)\le jm/16\) bits.
+For \(T\ge4\), the second costs at most
+\(3m(2T+2)\le jm/16\). Hence the whole count is at most \(2^{jm/8}\).
+
+\paragraph{Choosing the constants.}
+Fix \(u\ge2\) so large that \(\log(96j)\le j/16\) for all \(j\ge u\).
+Take \(C_0\) so large that every \(C\ge C_0\) satisfies
+\[
+       C\ge\max\{64c,32(au+1)\},\qquad
+       \log(96uC)\le C/16.
+\]
+Only now take \(n\) sufficiently large, in particular \(uC\le T\)
+and \(\ell(\ell-1)\ge6m\). For \(u\le j\le128T\), use
+\eqref{eq:inside} with \(b=m,\ k=j\). Its logarithm is at most
+\[
+       (aj+1)\ell+m/64+jm/16
+       \le jm/32+jm/64+jm/16 \le jm/8.
+\]
+Combining the two counts gives at most \(2^{jm/8}\) possible
+\(m\)-sets with \(|\D(A)|\le jm\) for every \(j\ge u\).
+
+\paragraph{The union bound.}
+For \(|\D(A)|>um\), let \(j=1+\floor{|\D(A)|/m}\).
+Then \(u\le j\le m+1\) and \(jm/2\le|\D(A)|\le jm\).
+By \eqref{eq:bad} each such layer contributes at most
+\(2^{3/2-jm/8}\) to the probability of a bad set.
+
+When \(|\D(A)|\le um\), Lemma~\ref{lem:sparse} with \(r=\ell\)
+and padding within \(A\) give an \(\ell\)-set \(U\subseteq A\)
+with \(3m/4\le|\D(U)|\le um\). A bad \(A\) forces \(U\) to be bad.
+Count the witnesses in the containers at layer \(u\), taking
+\(b=\ell,\ k=uC\) in \eqref{eq:inside}. Their logarithmic count is
+at most
+\[
+         (au+1)\ell+\ell/64+\ell\log(96uC)
+         \le m/32+m/64+m/16 \le m/8 .
+\]
+The entire small range thus contributes at most \(2^{3/2-m/4}\).
+
+Summing these bounds gives, in particular, a failure probability
+of at most \(4(m+3)2^{-\floor{m/8}}\), which tends to zero.
+Every larger bad set contains a bad \(m\)-set. Fix one \(C\ge C_0\)
+and enlarge the existence constant to cover the finitely many
+remaining degrees \(n\ge2\).
+\end{proof}
+
+\paragraph{Scope.}
+The conclusion concerns symmetric groups. The general conjecture for
+all finite groups does not follow from Theorem~\ref{th:main}.
+The constants from the structure input make this an asymptotic
+argument. No practical numerical threshold for \(n\) is asserted.
+
+\appendix
+\section{Counting in the ambient group}\label{app:count}
+\begin{lemma}[Global counting by directed exploration]\label{lem:global-exploration}
+Let \(Y\) be a finite subset of a group, and let \(m\ge64\) and
+\(k\ge1\) be integers. Put \(u=10000(k+\lfloor\log m\rfloor+1)\).
+The number of \(m\)-sets \(A\subseteq Y\) with
+\(|A^{-1}A|\le km\) is at most
+\begin{equation}\label{eq:global}
+                 |Y|^{2u+4k+1}m^{3m}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The exploration and merging argument draws on the method of
+Conlon, Fox, Pham and Yepremyan \cite{CFPY}. We use directed pairs,
+a finite potential for the exploration and a ternary generation rule.
+Fix a target \(A\). The case \(k>m\) follows by counting all ordered
+lists in \(Y^m\), so assume \(k\le m\).
+
+\paragraph{Refining the labels.}
+Label every ordered pair \((x,y)\in A^2\), including the diagonal, by
+\(x^{-1}y\). Split the pairs of each label into classes of size
+\(b=\lfloor m/k\rfloor\), with at most one smaller class per label.
+Write \(f(x,y)\) for the refined label. The label universe \(D\)
+has size at most \(m^2/b+km\le3km\). Each row has \(m\) different
+labels and each label occurs in at most \(m/k\) rows.
+For \(B\subseteq A\), let \(D(B)=f(B\times A)\). Call \(B\) rich
+if \(2|D(B)|\ge |B|m\).
+
+\paragraph{Fresh queries.}
+Suppose \(B\) is rich and \(1\le j=|B|<k/32\). A vertex \(y\)
+is eligible if its row contains at least \(m/2\) labels outside
+\(D(B)\). Every eligible vertex lies outside \(B\) and can be
+adjoined to \(B\) preserving richness. Counting incidences with
+\(D(B)\), at most \(2|D(B)|/k\le 2jm/k\le m/8\) vertices are
+ineligible. Deleting pairs ending at these vertices loses at most
+\(jm/8\) labels. At least \(jm/2-jm/8\ge jm/4\) labels remain
+from \(B\) to eligible vertices.
+
+Take a single sample \(S\subseteq D\) with independent inclusion
+probability \(p=64/m\). For \(U\subseteq D\) define \(P(B,U)\) to be
+the probability that, on sampling just \(U\) at rate \(p\), the
+vertices reachable from \(B\) along directed sampled edges contain
+no rich subset of size at least \(k/32\). Paths of length zero
+are allowed. For every nonempty rich \(B\), writing \(j=|B|\),
+\(t=|D|-|U|\) and \(q=1-p/2\), we claim
+\begin{equation}\label{eq:directed-budget}
+                 2^{j+5}q^t P(B,U)\le1 .
+\end{equation}
+Induct on \(|U|\). The claim holds if \(j\ge k/32\), since then
+\(P(B,U)=0\). If no label in \(U\) leads from \(B\) to an eligible
+vertex, the fresh-query bound gives \(t\ge jm/4\). Consequently
+\(2^{j+5}q^t\le 2^{j+5}\exp(-8j)\le1\).
+Otherwise choose such a label \(g\) with eligible endpoint \(y\),
+and put \(U'=U\setminus\{g\}\). Splitting the sample space on the
+inclusion of \(g\) gives
+\[
+ P(B,U)\le (1-p)P(B,U')+pP(B\cup\{y\},U').
+\]
+Indeed, when \(g\) is included, every vertex reachable from
+\(B\cup\{y\}\) using the other sampled labels is reachable from
+\(B\) in the full sample. Apply the induction bounds with \(t+1\)
+to both terms. Since
+\((1-p)+p/2=q\), this gives \eqref{eq:directed-budget}.
+
+Each singleton is rich, so the failure probability of each root on
+sampling \(D\) is at most \(1/64\). The expected number of failures
+is at most \(m/64\), and \(\mathbb E|S|\le192k\). By Markov's
+inequality and a union bound there is a common sample of at most
+\(400k\) labels with successful roots \(G\subseteq A\) satisfying
+\(|A\setminus G|\le m/8\).
+
+\paragraph{Growing a connected quarter.}
+Take the undirected components generated by the sampled pairs on
+\(A\), counting only components meeting \(G\). Every counted
+component \(C\) contains a rich \(B\) of size at least \(k/32\).
+This property persists as labels are added. If all counted components
+have size less than \(m/4\), there are at least
+\[
+ |D(B)|-|B|\,|A\setminus(G\setminus C)|
+        \ge |B|m/8\ge km/256
+\]
+labels from \(B\) to \(G\setminus C\). Each joins \(C\) to another
+counted component. With \(h\) counted components, some label thus
+touches at least \(h/768\) of them by such crossings. Add all pairs
+of that label. The touched components merge in groups of at least
+two, reducing the count to at most \((1-1/1536)h\).
+After \(1536\) such steps the count at least halves. Since it remains
+positive, within \(1536(\lfloor\log m\rfloor+1)\) additions there is
+a component \(C\) of size at least \(m/4\). Forgetting the refinement,
+we have used at most \(u\) original differences.
+
+\paragraph{Ternary generation.}
+Record one point of \(C\) and two representatives in \(A\) for each
+of the differences used. Close under the rule \(xy^{-1}z\) whenever
+the product lies in \(A\). This reaches all of \(C\), since each edge
+can be traversed in either direction by interchanging its two
+representatives. Whenever the current closure \(R\) misses an
+\(a\in A\), adjoin \(a\) as a further seed and close again.
+The \(|C|\) distinct differences \(b^{-1}a\), \(b\in C\), are all
+new, since \(b^{-1}a=y^{-1}z\) for \(y,z\in R\) would force
+\(a=by^{-1}z\in R\). At most \(4k\) extra seeds are needed.
+
+Send the seeds as a list of length \(2u+4k+1\), padding by repetition.
+Starting with their set, send the successive choices of triples that
+generate \(A\), each by three indices into the current set in a fixed
+order. Pad to \(m\) steps by triples \((x,x,x)\). This gives at most
+\(m^{3m}\) continuations per seed list. The decoder simply evaluates
+the transmitted triples and need not test membership in \(A\).
+\end{proof}
+
+\section{Formal statement and scope}\label{app:lean}
+The public statement \texttt{SymmetricRamseyTarget} in
+\texttt{verification/Target.lean} imports only Mathlib.
+Write \(\Omega_n\) for the set of all inversion-invariant Boolean
+functions on the nonidentity permutations and \(E_{n,m}\) for the
+functions admitting a bad set of size at least \(m\). The first
+conjunct is the integer inequality
+\[
+  |E_{n,m}|\,2^{\floor{m/8}}\le4(m+3)|\Omega_n|
+\]
+with the quantifiers of Theorem~\ref{th:main}. The second conjunct
+states the existence of a colouring for each \(n\ge2\) with a
+single common constant. The code in \texttt{Plain.lean} identifies
+the orbit experiment with the uniform distribution on \(\Omega_n\)
+by a bijection preserving the bad event.
+
+The formalisation first proves an implication, \texttt{Ramsey.main},
+from the signed-word statement of Section~\ref{sec:structure}.
+The separate bridge \texttt{IndependentBridge.lean} obtains this input
+from \texttt{BGT.theorem11Quasipoly} in Gupta's formalisation.
+The joint build with Lean~4.36.0 then checks the closed theorem
+\[
+   \texttt{Ramsey.alon\_symmetric : SymmetricRamseyTarget}.
+\]
+The transitive axiom check lists only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The two counting arguments are proved within the project.
+The formal container argument treats the required range
+\(m=C\ell\), \(1\le j\le128T\). The broader ranges stated in
+Theorem~\ref{th:container} and immediately after it are proved
+on paper. The repository includes the upstream revision, build
+instructions and audit logs.
+\paragraph{The two-stage count used in the formalisation.}
+Here is the variant for kernels of order at most \(B=n\tau^{30}\)
+needed at the Ramsey scale. We take \(t=\tau^{40}\), with \(\tau\)
+of order \(\log n\). If a subgroup \(F\le S_n\) has order below \(t\),
+its complete table costs \(O(t^2\log t)\) bits. Otherwise choose
+\(H\le F\) of minimal order at least \(t\). A stabiliser of a point
+moved by \(H\) lies in a maximal proper subgroup \(K<H\). Then
+\(|K|<t\), \([H:K]\le n\), and \(H\) is generated by \(K\) and any
+one element of \(H\setminus K\).
+
+Record \(K\) by its table. For the extension \(K\le H\), put
+\(v=[H:K]\). Use the transversal encoding in the proof of
+Lemma~\ref{lem:kernels}, with one saving. For all the old generators
+together, the index coordinates of the pairs \((j,z)\) constitute
+one labelled action of \(K\) on \(v\) letters. It costs
+\(O(v\log(2v|K|))\) bits. The second coordinates for the old generators
+cost \(O(v\log^2(2|K|))\) bits. The one new generator costs
+\(O(v\log(2|H|))\) bits. Together these are \(O(n\log n)\).
+For the extension \(H\le F\), one has \([F:H]\le B/t\).
+Even recording both coordinates for each element of a generating list
+of \(F\) costs \(O((B/t)\log^2(2B))=O(n\log n)\) bits. Finally use
+the labelled-action bound for \(F\). This proves the required
+specialisation independently of the more general chain count.
+
+\clearpage
+\subsection*{How to check the formal argument}
+The statement can be read in isolation in
+\texttt{verification/Target.lean}. The first conjunct counts functions
+on nonidentity permutations in two finite types, one for all admissible
+colourings and one for bad colourings. The second gives a single constant
+for all degrees. Thus testing the statement requires checking the order
+of the quantifiers, the inversion condition and the side on which each
+inverse occurs. The following files provide entry points for checking the proof.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.54\linewidth}@{}}
+\hline
+\textbf{Argument} & \textbf{Entry points in the repository}\\
+\hline
+External structure theorem &
+\texttt{external/IndependentBridge.lean}, \texttt{external/ApplyGupta.lean}\\
+Dictionary and kernel count &
+\texttt{Ramsey/GuptaBridge.lean}, \texttt{Ramsey/Model.lean}\\
+Projection and recovery &
+\texttt{Ramsey/Adaptive.lean}, \texttt{Ramsey/Decoder.lean}\\
+Combining the estimates &
+\texttt{Ramsey/Tight.lean}, \texttt{Ramsey/Conclusion.lean}\\
+Probability space and target &
+\texttt{Ramsey/Precise.lean}, \texttt{verification/Plain.lean}\\
+Closed theorem and type check &
+\texttt{external/Linked.lean}, \texttt{verification/ExactAudit.lean}\\
+\hline
+\end{tabular}
+\end{center}
+
+The type check tests that the final declaration is a theorem and that
+its type is the target constant itself. This rules out a remaining
+hypothesis on the structure theorem. Separately, the proof term and
+its transitive dependencies have been exported and checked by the
+Lean kernel starting from an empty environment. The repository provides
+instructions for reproducing these checks in \texttt{VERIFICATION.md}.
+
+\paragraph{Provenance.}
+Bangzhu Li coordinated the project and selected research directions.
+OpenAI's ChatGPT and Codex were used extensively for mathematical
+discovery, counterexample searches, checking, writing and Lean
+formalisation. The present text makes no claim of independent human
+verification or priority. The repository documents the scope of the
+checks and the external dependencies.
+
+\begin{thebibliography}{9}
+\bibitem{BT}
+B.~Bollob\'as and A.~Thomason,
+\emph{Projections of bodies and hereditary properties of hypergraphs},
+Bull. London Math. Soc. \textbf{27} (1995), 417--424.
+\href{https://doi.org/10.1112/blms/27.5.417}{doi:10.1112/blms/27.5.417}.
+
+\bibitem{CFGS}
+F.~R.~K.~Chung, R.~L.~Graham, P.~Frankl and J.~B.~Shearer,
+\emph{Some intersection theorems for ordered sets and graphs},
+J. Combin. Theory Ser. A \textbf{43} (1986), 23--37.
+\href{https://doi.org/10.1016/0097-3165(86)90019-1}{doi:10.1016/0097-3165(86)90019-1}.
+
+\bibitem{CFPY}
+D.~Conlon, J.~Fox, H.~T.~Pham and L.~Yepremyan,
+\emph{On the clique number of random Cayley graphs and related topics},
+\href{https://arxiv.org/abs/2412.21194v1}{arXiv:2412.21194v1} (2024),
+Theorems~1.1, 1.2 and 1.4.
+
+\bibitem{Gupta}
+A.~Gupta, \emph{The quantitative structure of approximate groups},
+\href{https://arxiv.org/abs/2612.19666v2}{arXiv:2612.19666v2} (2026),
+Theorem~1.1(1) and Section~2.2.
+
+\bibitem{Sch}
+C.~Schildkraut, \emph{Abelian structure in approximate groups and Alon's
+conjecture on Ramsey Cayley graphs},
+\href{https://arxiv.org/abs/2512.15125}{arXiv:2512.15125} (2025),
+Question~12.7.
+\end{thebibliography}
+\end{document}
+

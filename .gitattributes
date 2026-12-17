@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pdf binary
+# Keep the exact two audit sources with historical mixed line endings.
+/Audit.lean -text diff
+/verification/CheckBridgeType.lean -text diff

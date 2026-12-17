@@ -1,0 +1,12 @@
+RUN leanchecker -v EffectiveBGT.QuasipolyBGT
+replaying EffectiveBGT.QuasipolyBGT
+EXIT EffectiveBGT.QuasipolyBGT 0
+RUN leanchecker -v EffectiveBGT.ProgressionSubgroup
+replaying EffectiveBGT.ProgressionSubgroup
+EXIT EffectiveBGT.ProgressionSubgroup 0
+RUN leanchecker -v ExactAudit
+replaying ExactAudit
+EXIT ExactAudit 0
+RUN leanchecker -v LinkedAudit
+replaying LinkedAudit
+EXIT LinkedAudit 0

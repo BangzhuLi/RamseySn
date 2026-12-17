@@ -1,0 +1,46 @@
+Text comparison passed for both definitions and the theorem signature.
+'Ramsey.Gupta.gupta_input' depends on axioms: [propext, choice, Quot.sound]
+'Ramsey.Plain.colourEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Plain.badFunctions_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Plain.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey.Plain.plain (h : Ramsey.Precise.RandomBound ∧ Ramsey.Precise.NonidentityGraphBound) :
+  (∃ C₀,
+      1 ≤ C₀ ∧
+        ∀ C ≥ C₀,
+          ∃ n₀,
+            ∀ n ≥ n₀,
+              have m := C * Nat.log 2 n.factorial;
+              let Ω := { f // ∀ (g : { g // g ≠ 1 }), f g = f ⟨(↑g)⁻¹, ⋯⟩ };
+              Nat.card { f // ∃ A, m ≤ A.card ∧ ∃ b, ∀ x ∈ A, ∀ y ∈ A, ∀ (hxy : x ≠ y), ↑f ⟨x⁻¹ * y, ⋯⟩ = b } *
+                  2 ^ (m / 8) ≤
+                4 * (m + 3) * Nat.card Ω) ∧
+    ∃ C,
+      1 ≤ C ∧
+        ∀ (n : ℕ),
+          2 ≤ n →
+            ∃ f,
+              (∀ (g : { g // g ≠ 1 }), f g = f ⟨(↑g)⁻¹, ⋯⟩) ∧
+                ∀ (A : Finset (Equiv.Perm (Fin n))),
+                  (∃ b, ∀ x ∈ A, ∀ y ∈ A, ∀ (hxy : x ≠ y), f ⟨x⁻¹ * y, ⋯⟩ = b) → A.card ≤ C * Nat.log 2 n.factorial
+Ramsey.direct (gupta : Ramsey.Gupta.GlobalWordBox) : SymmetricRamseyTarget
+def SymmetricRamseyTarget : Prop :=
+(∃ C₀,
+    1 ≤ C₀ ∧
+      ∀ C ≥ C₀,
+        ∃ n₀,
+          ∀ n ≥ n₀,
+            have m := C * Nat.log 2 n.factorial;
+            let Ω := { f // ∀ (g : { g // g ≠ 1 }), f g = f ⟨(↑g)⁻¹, ⋯⟩ };
+            Nat.card { f // ∃ A, m ≤ A.card ∧ ∃ b, ∀ x ∈ A, ∀ y ∈ A, ∀ (hxy : x ≠ y), ↑f ⟨x⁻¹ * y, ⋯⟩ = b } *
+                2 ^ (m / 8) ≤
+              4 * (m + 3) * Nat.card Ω) ∧
+  ∃ C,
+    1 ≤ C ∧
+      ∀ (n : ℕ),
+        2 ≤ n →
+          ∃ f,
+            (∀ (g : { g // g ≠ 1 }), f g = f ⟨(↑g)⁻¹, ⋯⟩) ∧
+              ∀ (A : Finset (Equiv.Perm (Fin n))),
+                (∃ b, ∀ x ∈ A, ∀ y ∈ A, ∀ (hxy : x ≠ y), f ⟨x⁻¹ * y, ⋯⟩ = b) → A.card ≤ C * Nat.log 2 n.factorial
+'Ramsey.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: the implication from the word-box proposition to the Mathlib-only target.

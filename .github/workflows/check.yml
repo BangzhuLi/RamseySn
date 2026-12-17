@@ -1,0 +1,14 @@
+name: Release integrity and finite tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check release bytes, import graph, evidence and finite examples
+        run: python3 scripts/check.py

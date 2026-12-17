@@ -1,0 +1,205 @@
+Upstream 2e68fdef246ac4b50fc6c8b9e72a158409d532f5
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+ Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+RUN leanchecker -v Linked
+replaying Linked
+EXIT Linked 0
+RUN leanchecker -v Direct
+replaying Direct
+EXIT Direct 0
+RUN leanchecker -v Plain
+replaying Plain
+EXIT Plain 0
+skip Ramsey prefix (not an exact single module selector)
+RUN leanchecker -v Ramsey.Conclusion
+replaying Ramsey.Conclusion
+EXIT Ramsey.Conclusion 0
+RUN leanchecker -v Ramsey.Tight
+replaying Ramsey.Tight
+EXIT Ramsey.Tight 0
+RUN leanchecker -v Ramsey.Intermediate
+replaying Ramsey.Intermediate
+EXIT Ramsey.Intermediate 0
+RUN leanchecker -v Ramsey.CompletePackets
+replaying Ramsey.CompletePackets
+EXIT Ramsey.CompletePackets 0
+RUN leanchecker -v Ramsey.ScalesTransfer
+replaying Ramsey.ScalesTransfer
+EXIT Ramsey.ScalesTransfer 0
+RUN leanchecker -v Ramsey.Precise
+replaying Ramsey.Precise
+EXIT Ramsey.Precise 0
+RUN leanchecker -v Ramsey.Joint
+replaying Ramsey.Joint
+EXIT Ramsey.Joint 0
+RUN leanchecker -v Ramsey.High
+replaying Ramsey.High
+EXIT Ramsey.High 0
+RUN leanchecker -v ApplyGupta
+replaying ApplyGupta
+EXIT ApplyGupta 0
+RUN leanchecker -v Ramsey.ScalesCounts
+replaying Ramsey.ScalesCounts
+EXIT Ramsey.ScalesCounts 0
+RUN leanchecker -v Ramsey.PublicCost
+replaying Ramsey.PublicCost
+EXIT Ramsey.PublicCost 0
+RUN leanchecker -v Ramsey.Low
+replaying Ramsey.Low
+EXIT Ramsey.Low 0
+RUN leanchecker -v Ramsey.HighTrace
+replaying Ramsey.HighTrace
+EXIT Ramsey.HighTrace 0
+RUN leanchecker -v Ramsey.GuptaBridge
+replaying Ramsey.GuptaBridge
+EXIT Ramsey.GuptaBridge 0
+RUN leanchecker -v Ramsey.ScalesExternal
+replaying Ramsey.ScalesExternal
+EXIT Ramsey.ScalesExternal 0
+RUN leanchecker -v Ramsey.Public
+replaying Ramsey.Public
+EXIT Ramsey.Public 0
+RUN leanchecker -v Ramsey.LowRun
+replaying Ramsey.LowRun
+EXIT Ramsey.LowRun 0
+RUN leanchecker -v Ramsey.HighHeader
+replaying Ramsey.HighHeader
+EXIT Ramsey.HighHeader 0
+RUN leanchecker -v Ramsey.ScalesReduction
+replaying Ramsey.ScalesReduction
+EXIT Ramsey.ScalesReduction 0
+RUN leanchecker -v Ramsey.Parameters
+replaying Ramsey.Parameters
+EXIT Ramsey.Parameters 0
+RUN leanchecker -v Ramsey.Model
+replaying Ramsey.Model
+EXIT Ramsey.Model 0
+RUN leanchecker -v Ramsey.LowFrame
+replaying Ramsey.LowFrame
+EXIT Ramsey.LowFrame 0
+RUN leanchecker -v Ramsey.HighBands
+replaying Ramsey.HighBands
+EXIT Ramsey.HighBands 0
+RUN leanchecker -v Ramsey.CommonSample
+replaying Ramsey.CommonSample
+EXIT Ramsey.CommonSample 0
+RUN leanchecker -v Ramsey.Reduction
+replaying Ramsey.Reduction
+EXIT Ramsey.Reduction 0
+RUN leanchecker -v Ramsey.ProperLarge
+replaying Ramsey.ProperLarge
+EXIT Ramsey.ProperLarge 0
+RUN leanchecker -v Ramsey.IndexLift
+replaying Ramsey.IndexLift
+EXIT Ramsey.IndexLift 0
+RUN leanchecker -v Ramsey.Common
+replaying Ramsey.Common
+EXIT Ramsey.Common 0
+RUN leanchecker -v Ramsey.ChainModels
+replaying Ramsey.ChainModels
+EXIT Ramsey.ChainModels 0
+RUN leanchecker -v Ramsey.ProperRefine
+replaying Ramsey.ProperRefine
+EXIT Ramsey.ProperRefine 0
+RUN leanchecker -v Ramsey.ProperMerge
+replaying Ramsey.ProperMerge
+EXIT Ramsey.ProperMerge 0
+RUN leanchecker -v Ramsey.LiftCard
+replaying Ramsey.LiftCard
+EXIT Ramsey.LiftCard 0
+RUN leanchecker -v Ramsey.IndexCodes
+replaying Ramsey.IndexCodes
+EXIT Ramsey.IndexCodes 0
+RUN leanchecker -v Ramsey.Chain
+replaying Ramsey.Chain
+EXIT Ramsey.Chain 0
+RUN leanchecker -v Ramsey.Assembly
+replaying Ramsey.Assembly
+EXIT Ramsey.Assembly 0
+RUN leanchecker -v Ramsey.Transport
+replaying Ramsey.Transport
+EXIT Ramsey.Transport 0
+RUN leanchecker -v Ramsey.Proper
+replaying Ramsey.Proper
+EXIT Ramsey.Proper 0
+RUN leanchecker -v Ramsey.Local
+replaying Ramsey.Local
+EXIT Ramsey.Local 0
+RUN leanchecker -v Ramsey.Index
+replaying Ramsey.Index
+EXIT Ramsey.Index 0
+RUN leanchecker -v Ramsey.Tree
+replaying Ramsey.Tree
+EXIT Ramsey.Tree 0
+RUN leanchecker -v Ramsey.Tails
+replaying Ramsey.Tails
+EXIT Ramsey.Tails 0
+RUN leanchecker -v Ramsey.ScalesBounds
+replaying Ramsey.ScalesBounds
+EXIT Ramsey.ScalesBounds 0
+RUN leanchecker -v Ramsey.Profiles
+replaying Ramsey.Profiles
+EXIT Ramsey.Profiles 0
+RUN leanchecker -v Ramsey.LowCode
+replaying Ramsey.LowCode
+EXIT Ramsey.LowCode 0
+RUN leanchecker -v Ramsey.Kernels
+replaying Ramsey.Kernels
+EXIT Ramsey.Kernels 0
+RUN leanchecker -v Ramsey.CodeBudget
+replaying Ramsey.CodeBudget
+EXIT Ramsey.CodeBudget 0
+RUN leanchecker -v Ramsey.Balancing
+replaying Ramsey.Balancing
+EXIT Ramsey.Balancing 0
+RUN leanchecker -v Ramsey.Words
+replaying Ramsey.Words
+EXIT Ramsey.Words 0
+RUN leanchecker -v Ramsey.TreeBase
+replaying Ramsey.TreeBase
+EXIT Ramsey.TreeBase 0
+RUN leanchecker -v Ramsey.Scales
+replaying Ramsey.Scales
+EXIT Ramsey.Scales 0
+RUN leanchecker -v Ramsey.Decoder
+replaying Ramsey.Decoder
+EXIT Ramsey.Decoder 0
+RUN leanchecker -v Ramsey.Aggregation
+replaying Ramsey.Aggregation
+EXIT Ramsey.Aggregation 0
+RUN leanchecker -v Target
+replaying Target
+EXIT Target 0
+RUN leanchecker -v Ramsey.Translate
+replaying Ramsey.Translate
+EXIT Ramsey.Translate 0
+RUN leanchecker -v Ramsey.Transfer
+replaying Ramsey.Transfer
+EXIT Ramsey.Transfer 0
+RUN leanchecker -v Ramsey.Sampling
+replaying Ramsey.Sampling
+EXIT Ramsey.Sampling 0
+RUN leanchecker -v Ramsey.Merging
+replaying Ramsey.Merging
+EXIT Ramsey.Merging 0
+RUN leanchecker -v Ramsey.Kraft
+replaying Ramsey.Kraft
+EXIT Ramsey.Kraft 0
+RUN leanchecker -v Ramsey.HighSort
+replaying Ramsey.HighSort
+EXIT Ramsey.HighSort 0
+RUN leanchecker -v Ramsey.Growth
+replaying Ramsey.Growth
+EXIT Ramsey.Growth 0
+RUN leanchecker -v Ramsey.Frequencies
+replaying Ramsey.Frequencies
+EXIT Ramsey.Frequencies 0
+RUN leanchecker -v Ramsey.Budget
+replaying Ramsey.Budget
+EXIT Ramsey.Budget 0
+RUN leanchecker -v Ramsey.Adaptive
+replaying Ramsey.Adaptive
+EXIT Ramsey.Adaptive 0
+RUN leanchecker -v IndependentBridge
+replaying IndependentBridge
+EXIT IndependentBridge 0

@@ -1,0 +1,13 @@
+{
+  "S3": 876,
+  "S4": 45,
+  "S5": 45,
+  "cutTests": 33211,
+  "majorityTests": 26548,
+  "replacedWitnesses": 18334,
+  "phases": 2445,
+  "highCopies": 33837,
+  "lowCopies": 2606,
+  "directSmall": 5387,
+  "rankCount": 26690
+}

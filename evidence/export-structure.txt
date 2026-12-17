@@ -1,0 +1,5 @@
+metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'}}
+exported theorem body expression index 5203535
+declaration counts {'inductive': 911, 'def': 8758, 'thm': 29635, 'axiom': 3, 'quot': 4, 'opaque': 2}
+axioms ['propext', 'Quot.sound', 'Classical.choice']
+exact target constant type True

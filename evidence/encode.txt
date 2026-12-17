@@ -1,0 +1,5 @@
+{'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'}}
+Ramsey.alon_symmetric type 5203532 proof 5203535
+5486773 rows 5203536 expressions 242000 names including anonymous 1925 levels
+Counter({'thm': 29635, 'def': 8758, 'inductive': 911, 'quot': 4, 'axiom': 3, 'opaque': 2}) ['propext', 'Quot.sound', 'Classical.choice']
+JSONL SHA-256 2d96b2d4f9baac1d557a81da5c02816525e1552eef004fa0601b307e378200fd

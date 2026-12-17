@@ -1,0 +1,306 @@
+Integration graph: 68 modules across 18 layers.
+Upstream 2e68fdef246ac4b50fc6c8b9e72a158409d532f5
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+ Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'IndependentAudit.coset_word_box' depends on axioms: [propext, choice, Quot.sound]
+'IndependentAudit.global_word_box_quasipoly' depends on axioms: [propext, choice, Quot.sound]
+'BGT.theorem11Quasipoly' depends on axioms: [propext, choice, Quot.sound]
+compiled IndependentBridge
+compiled Ramsey.Adaptive
+compiled Ramsey.Budget
+compiled Ramsey.Frequencies
+compiled Ramsey.Growth
+compiled Ramsey.HighSort
+compiled Ramsey.Kraft
+compiled Ramsey.Merging
+compiled Ramsey.Sampling
+compiled Ramsey.Transfer
+compiled Ramsey.Translate
+compiled Target
+compiled Ramsey.Aggregation
+compiled Ramsey.Decoder
+compiled Ramsey.Scales
+compiled Ramsey.TreeBase
+compiled Ramsey.Words
+compiled Ramsey.Balancing
+compiled Ramsey.CodeBudget
+compiled Ramsey.Kernels
+compiled Ramsey.LowCode
+compiled Ramsey.Profiles
+compiled Ramsey.ScalesBounds
+compiled Ramsey.Tails
+compiled Ramsey.Tree
+compiled Ramsey.Index
+compiled Ramsey.Local
+compiled Ramsey.Proper
+compiled Ramsey.Transport
+compiled Ramsey.Assembly
+compiled Ramsey.Chain
+compiled Ramsey.IndexCodes
+compiled Ramsey.LiftCard
+compiled Ramsey.ProperMerge
+compiled Ramsey.ProperRefine
+compiled Ramsey.ChainModels
+compiled Ramsey.Common
+compiled Ramsey.IndexLift
+compiled Ramsey.ProperLarge
+compiled Ramsey.Reduction
+compiled Ramsey.CommonSample
+compiled Ramsey.HighBands
+compiled Ramsey.LowFrame
+compiled Ramsey.Model
+compiled Ramsey.Parameters
+compiled Ramsey.ScalesReduction
+compiled Ramsey.HighHeader
+compiled Ramsey.LowRun
+compiled Ramsey.Public
+compiled Ramsey.ScalesExternal
+compiled Ramsey.GuptaBridge
+compiled Ramsey.HighTrace
+compiled Ramsey.Low
+compiled Ramsey.PublicCost
+compiled Ramsey.ScalesCounts
+'Ramsey.Gupta.linked_global_word_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Gupta.linked_gupta_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ApplyGupta
+compiled Ramsey.High
+compiled Ramsey.Joint
+compiled Ramsey.Precise
+compiled Ramsey.ScalesTransfer
+compiled Ramsey.CompletePackets
+compiled Ramsey.Intermediate
+compiled Ramsey.Tight
+compiled Ramsey.Conclusion
+compiled Ramsey
+'Ramsey.Plain.colourEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Plain.badFunctions_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Plain.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey.Plain.plain (h : Ramsey.Precise.RandomBound ∧ Ramsey.Precise.NonidentityGraphBound) :
+  (∃ C₀,
+      1 ≤ C₀ ∧
+        ∀ C ≥ C₀,
+          ∃ n₀,
+            ∀ n ≥ n₀,
+              have m := C * Nat.log 2 n.factorial;
+              let Ω := { f // ∀ (g : { g // g ≠ 1 }), f g = f ⟨(↑g)⁻¹, ⋯⟩ };
+              Nat.card { f // ∃ A, m ≤ A.card ∧ ∃ b, ∀ x ∈ A, ∀ y ∈ A, ∀ (hxy : x ≠ y), ↑f ⟨x⁻¹ * y, ⋯⟩ = b } *
+                  2 ^ (m / 8) ≤
+                4 * (m + 3) * Nat.card Ω) ∧
+    ∃ C,
+      1 ≤ C ∧
+        ∀ (n : ℕ),
+          2 ≤ n →
+            ∃ f,
+              (∀ (g : { g // g ≠ 1 }), f g = f ⟨(↑g)⁻¹, ⋯⟩) ∧
+                ∀ (A : Finset (Equiv.Perm (Fin n))),
+                  (∃ b, ∀ x ∈ A, ∀ y ∈ A, ∀ (hxy : x ≠ y), f ⟨x⁻¹ * y, ⋯⟩ = b) → A.card ≤ C * Nat.log 2 n.factorial
+compiled Plain
+Ramsey.direct (gupta : Ramsey.Gupta.GlobalWordBox) : SymmetricRamseyTarget
+def SymmetricRamseyTarget : Prop :=
+(∃ C₀,
+    1 ≤ C₀ ∧
+      ∀ C ≥ C₀,
+        ∃ n₀,
+          ∀ n ≥ n₀,
+            have m := C * Nat.log 2 n.factorial;
+            let Ω := { f // ∀ (g : { g // g ≠ 1 }), f g = f ⟨(↑g)⁻¹, ⋯⟩ };
+            Nat.card { f // ∃ A, m ≤ A.card ∧ ∃ b, ∀ x ∈ A, ∀ y ∈ A, ∀ (hxy : x ≠ y), ↑f ⟨x⁻¹ * y, ⋯⟩ = b } *
+                2 ^ (m / 8) ≤
+              4 * (m + 3) * Nat.card Ω) ∧
+  ∃ C,
+    1 ≤ C ∧
+      ∀ (n : ℕ),
+        2 ≤ n →
+          ∃ f,
+            (∀ (g : { g // g ≠ 1 }), f g = f ⟨(↑g)⁻¹, ⋯⟩) ∧
+              ∀ (A : Finset (Equiv.Perm (Fin n))),
+                (∃ b, ∀ x ∈ A, ∀ y ∈ A, ∀ (hxy : x ≠ y), f ⟨x⁻¹ * y, ⋯⟩ = b) → A.card ≤ C * Nat.log 2 n.factorial
+'Ramsey.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Direct
+'Ramsey.symmetric_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.alon_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey.alon_symmetric : SymmetricRamseyTarget
+Ramsey.symmetric_groups : Precise.RandomBound ∧ Precise.NonidentityGraphBound
+def Ramsey.Precise.RandomBound : Prop :=
+∃ C₀,
+  1 ≤ C₀ ∧
+    ∀ C ≥ C₀,
+      ∃ n₀,
+        ∀ n ≥ n₀,
+          have m := C * Nat.log 2 n.factorial;
+          (Precise.failures (Transfer.Sym n) m).card * 2 ^ (m / 8) ≤
+            4 * (m + 3) * 2 ^ Fintype.card (Precise.Orbit (Transfer.Sym n))
+def Ramsey.Precise.NonidentityGraphBound : Prop :=
+∃ C,
+  1 ≤ C ∧
+    ∀ (n : ℕ),
+      2 ≤ n →
+        ∃ f,
+          (∀ (g : Precise.Nonidentity (Transfer.Sym n)), f g = f (Precise.inverse g)) ∧
+            ∀ (A : Finset (Transfer.Sym n)), Precise.Monochromatic f A → A.card ≤ C * Nat.log 2 n.factorial
+compiled Linked
+Checked 1226 theorem declarations (including generated declarations).
+Origin modules with declarations: [Ramsey.Aggregation,
+ Ramsey.TreeBase,
+ Ramsey.Sampling,
+ Ramsey.Tight,
+ Ramsey.CodeBudget,
+ Ramsey.Intermediate,
+ Ramsey.ProperMerge,
+ Ramsey.High,
+ Ramsey.Public,
+ Ramsey.CompletePackets,
+ Ramsey.Adaptive,
+ Ramsey.Growth,
+ Ramsey.CommonSample,
+ Ramsey.HighHeader,
+ Ramsey.ScalesReduction,
+ Ramsey.ScalesCounts,
+ Ramsey.Common,
+ Ramsey.Tree,
+ Ramsey.Conclusion,
+ Ramsey.IndexCodes,
+ Ramsey.Balancing,
+ Ramsey.Scales,
+ Ramsey.ScalesExternal,
+ Ramsey.Merging,
+ Ramsey.Model,
+ Ramsey.LowCode,
+ Ramsey.Decoder,
+ Ramsey.Low,
+ Ramsey.Index,
+ Ramsey.Budget,
+ Ramsey.Proper,
+ Ramsey.HighSort,
+ Ramsey.Chain,
+ Ramsey.LowFrame,
+ Ramsey.ProperRefine,
+ Ramsey.ProperLarge,
+ Ramsey.Transfer,
+ Ramsey.ScalesTransfer,
+ Ramsey.GuptaBridge,
+ Ramsey.ScalesBounds,
+ Ramsey.PublicCost,
+ Ramsey.Words,
+ Ramsey.Tails,
+ Ramsey.Profiles,
+ Ramsey.LiftCard,
+ Ramsey.HighTrace,
+ Ramsey.Joint,
+ Ramsey.IndexLift,
+ Ramsey.ChainModels,
+ Ramsey.Local,
+ Ramsey.HighBands,
+ Ramsey.Transport,
+ Ramsey.LowRun,
+ Ramsey.Translate,
+ Ramsey.Frequencies,
+ Ramsey.Kraft,
+ Ramsey.Assembly,
+ Ramsey.Kernels,
+ Ramsey.Precise,
+ Ramsey.Parameters,
+ Ramsey.Reduction]
+Axioms encountered: [Quot.sound, Classical.choice, propext]
+'Ramsey.Growth.from_small_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Kernels.public_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Aggregation.adaptive_shearer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Balancing.balanced_cover_of_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Sampling.exists_sample_for_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Merging.band_merging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Decoder.high_from_merging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Decoder.low_from_sampling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Assembly.Packet.count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Reduction.Layer.containers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Transfer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Transfer.colouring_of_weighted_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Kernels.index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Model.models_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Local.local_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Proper.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Tree.count_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Fixed.joint_packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Precise.exact_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.small_kernel_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.exponential_of_word_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey.main (gupta : Ramsey.Gupta.GlobalWordBox) : Ramsey.Precise.RandomBound ∧ Ramsey.Precise.NonidentityGraphBound
+def Ramsey.Gupta.GlobalWordBox : Prop :=
+∀ {G : Type} [inst : Group G] [inst_1 : DecidableEq G] (A : Finset G) (K : ℝ),
+  1 ≤ K →
+    1 ∈ A →
+      (∀ a ∈ A, a⁻¹ ∈ A) →
+        (∃ X, 1 ∈ X ∧ (∀ a ∈ X, a⁻¹ ∈ X) ∧ X ⊆ A ^ 3 ∧ ↑X.card ≤ K ∧ A ^ 2 ⊆ X * A) →
+          have k := max 2 ⌈K⌉₊;
+          have u := max (2 ^ 32) (Nat.clog 2 k);
+          ∃ P X r H v N,
+            P.Nonempty ∧
+              P ⊆ A ^ 4 ∧
+                X ⊆ A ∧
+                  A ⊆ X * P ∧
+                    X.card ≤ 2 ^ u ^ 23120000 ∧
+                      r ≤ u ^ 11560000 ∧
+                        Finite ↥H ∧
+                          ↑H ⊆ ↑P ∧
+                            (∀ (i : Fin r), 0 < N i) ∧
+                              (∀ (i : Fin r), v i ∈ Subgroup.normalizer ↑H) ∧
+                                ∀ (x : G),
+                                  x ∈ P ↔ ∃ w, Ramsey.Gupta.Fits N w ∧ ∃ h ∈ H, Ramsey.Gupta.wordValue v w * h = x
+def Ramsey.Precise.RandomBound : Prop :=
+∃ C₀,
+  1 ≤ C₀ ∧
+    ∀ C ≥ C₀,
+      ∃ n₀,
+        ∀ n ≥ n₀,
+          have m := C * Nat.log 2 n.factorial;
+          (Ramsey.Precise.failures (Ramsey.Transfer.Sym n) m).card * 2 ^ (m / 8) ≤
+            4 * (m + 3) * 2 ^ Fintype.card (Ramsey.Precise.Orbit (Ramsey.Transfer.Sym n))
+def Ramsey.Precise.NonidentityGraphBound : Prop :=
+∃ C,
+  1 ≤ C ∧
+    ∀ (n : ℕ),
+      2 ≤ n →
+        ∃ f,
+          (∀ (g : Ramsey.Precise.Nonidentity (Ramsey.Transfer.Sym n)), f g = f (Ramsey.Precise.inverse g)) ∧
+            ∀ (A : Finset (Ramsey.Transfer.Sym n)),
+              Ramsey.Precise.Monochromatic f A → A.card ≤ C * Nat.log 2 n.factorial
+def Ramsey.Precise.Monochromatic : {G : Type} →
+  [inst : Group G] → (Ramsey.Precise.Nonidentity G → Bool) → Finset G → Prop :=
+fun {G} [Group G] f A => ∃ b, ∀ x ∈ A, ∀ y ∈ A, ∀ (h : x ≠ y), f (Ramsey.Precise.difference x y h) = b
+def Ramsey.Precise.failures : (G : Type) →
+  [inst : Group G] → [inst_1 : Fintype G] → [inst_2 : DecidableEq G] → ℕ → Finset (Ramsey.Precise.Orbit G → Bool) :=
+fun G [Group G] [Fintype G] [DecidableEq G] m =>
+  {c | ∃ A, m ≤ A.card ∧ Ramsey.Precise.Monochromatic (Ramsey.Precise.colour c) A}
+
+compiled Audit (exit 0)
+Ramsey.alon_symmetric : SymmetricRamseyTarget
+def SymmetricRamseyTarget : Prop :=
+(∃ C₀,
+    1 ≤ C₀ ∧
+      ∀ C ≥ C₀,
+        ∃ n₀,
+          ∀ n ≥ n₀,
+            have m := C * Nat.log 2 n.factorial;
+            let Ω := { f // ∀ (g : { g // g ≠ 1 }), f g = f ⟨(↑g)⁻¹, ⋯⟩ };
+            Nat.card { f // ∃ A, m ≤ A.card ∧ ∃ b, ∀ x ∈ A, ∀ y ∈ A, ∀ (hxy : x ≠ y), ↑f ⟨x⁻¹ * y, ⋯⟩ = b } *
+                2 ^ (m / 8) ≤
+              4 * (m + 3) * Nat.card Ω) ∧
+  ∃ C,
+    1 ≤ C ∧
+      ∀ (n : ℕ),
+        2 ≤ n →
+          ∃ f,
+            (∀ (g : { g // g ≠ 1 }), f g = f ⟨(↑g)⁻¹, ⋯⟩) ∧
+              ∀ (A : Finset (Equiv.Perm (Fin n))),
+                (∃ b, ∀ x ∈ A, ∀ y ∈ A, ∀ (hxy : x ≠ y), f ⟨x⁻¹ * y, ⋯⟩ = b) → A.card ≤ C * Nat.log 2 n.factorial
+'Ramsey.alon_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.symmetric_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentAudit.global_word_box_quasipoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BGT.theorem11Quasipoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Ramsey.alon_symmetric with dependencies [propext, Classical.choice, Quot.sound]
+Checked Ramsey.symmetric_groups with dependencies [propext, Classical.choice, Quot.sound]
+Checked IndependentAudit.global_word_box_quasipoly with dependencies [propext, Classical.choice, Quot.sound]
+Checked BGT.theorem11Quasipoly with dependencies [propext, Classical.choice, Quot.sound]
+
+compiled LinkedAudit (exit 0)
+PASS: compiled the actual Gupta bridge and Ramsey.alon_symmetric in one environment.

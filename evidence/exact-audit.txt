@@ -1,0 +1,18 @@
+Ramsey.alon_symmetric : SymmetricRamseyTarget
+Ramsey.symmetric_groups : Ramsey.Precise.RandomBound ∧ Ramsey.Precise.NonidentityGraphBound
+Ramsey.Gupta.linked_global_word_box : Ramsey.Gupta.GlobalWordBox
+BGT.theorem11Quasipoly : BGT.Theorem11Quasipoly
+'Ramsey.Plain.colourEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Plain.badFunctions_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Plain.allFunctions_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exact syntactic theorem type: SymmetricRamseyTarget (no binders).
+Target type: Prop
+Ramsey.alon_symmetric: [propext, Classical.choice, Quot.sound]
+Ramsey.symmetric_groups: [propext, Classical.choice, Quot.sound]
+Ramsey.Gupta.linked_global_word_box: [propext, Classical.choice, Quot.sound]
+Ramsey.Gupta.linked_gupta_input: [propext, Classical.choice, Quot.sound]
+IndependentAudit.global_word_box_quasipoly: [propext, Classical.choice, Quot.sound]
+BGT.theorem11Quasipoly: [propext, Classical.choice, Quot.sound]
+Ramsey.Plain.colourEquiv: [propext, Classical.choice, Quot.sound]
+Ramsey.Plain.badFunctions_card: [propext, Classical.choice, Quot.sound]
+Ramsey.Plain.allFunctions_card: [propext, Classical.choice, Quot.sound]
