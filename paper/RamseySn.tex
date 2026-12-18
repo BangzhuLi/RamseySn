@@ -978,14 +978,21 @@ the labelled-action bound for \(F\). This proves the required
 specialisation independently of the more general chain count.
 
 \clearpage
-\subsection*{How to check the formal argument}
-The statement can be read in isolation in
-\texttt{verification/Target.lean}. The first conjunct counts functions
-on nonidentity permutations in two finite types, one for all admissible
-colourings and one for bad colourings. The second gives a single constant
-for all degrees. Thus testing the statement requires checking the order
-of the quantifiers, the inversion condition and the side on which each
-inverse occurs. The following files provide entry points for checking the proof.
+\subsection*{End-to-end Lean verification of Theorem~\ref{th:main}}
+\noindent\textbf{Lean project}\quad
+\url{https://github.com/BangzhuLi/RamseySn}
+
+Lean~4 verifies the probability bound and the existence claim in Theorem~\ref{th:main}.
+The closed theorem
+\texttt{Ramsey.alon\_symmetric} has type \texttt{SymmetricRamseyTarget}.
+It incorporates Gupta's formalised structure theorem and has no remaining
+hypotheses. For Theorem~\ref{th:container}, the formalisation covers the
+special case needed for Theorem~\ref{th:main}.
+
+The file \texttt{verification/Target.lean} imports only Mathlib.
+The first conjunct bounds the fraction of admissible colourings with
+a bad set of size at least \(m\). The second gives one constant for
+all \(n\ge2\).
 
 \begin{center}
 \small
@@ -1010,12 +1017,15 @@ Closed theorem and type check &
 \end{tabular}
 \end{center}
 
-The type check tests that the final declaration is a theorem and that
-its type is the target constant itself. This rules out a remaining
-hypothesis on the structure theorem. Separately, the proof term and
-its transitive dependencies have been exported and checked by the
-Lean kernel starting from an empty environment. The repository provides
-instructions for reproducing these checks in \texttt{VERIFICATION.md}.
+\paragraph{Axiom audit.}
+The \href{https://github.com/BangzhuLi/RamseySn/blob/0010044342c6ae18a6a8527dbc1dd4e7d1a7977e/evidence/exact-audit.txt}{dependency audit}
+for \texttt{Ramsey.alon\_symmetric}
+lists only the three standard Lean axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The Lean kernel checked the exported proof and its dependencies
+starting from an empty environment. The
+\href{https://github.com/BangzhuLi/RamseySn/blob/0010044342c6ae18a6a8527dbc1dd4e7d1a7977e/VERIFICATION.md}{verification instructions}
+give the pinned dependencies and commands to reproduce these checks.
 
 \paragraph{Provenance.}
 Bangzhu Li coordinated the project and selected research directions.
