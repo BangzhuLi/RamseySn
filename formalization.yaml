@@ -39,7 +39,7 @@ sources:
     authors: ["A. Gupta"]
     id: "https://arxiv.org/abs/2612.19666v2"
     relationship: other
-    note: "The proof uses the Lean proof of the structure theorem through the pinned dependency."
+    note: "The proof uses the Lean proof of the structure theorem via the 202 bundled Apache-2.0 modules from the pinned revision."
 related_formalizations:
   - id: "https://github.com/BangzhuLi/RamseySn/tree/d9a822b158765e80ed6d68c14fdb698ea3370957"
     relationship: adapts

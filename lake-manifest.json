@@ -3,18 +3,6 @@
   "packagesDir": ".lake/packages",
   "packages": [
     {
-      "url": "https://github.com/agupta/math.git",
-      "type": "git",
-      "subDir": "effective-approximate-groups/lean",
-      "scope": "",
-      "rev": "2e68fdef246ac4b50fc6c8b9e72a158409d532f5",
-      "name": "bgt",
-      "manifestFile": "lake-manifest.json",
-      "inputRev": "2e68fdef246ac4b50fc6c8b9e72a158409d532f5",
-      "inherited": false,
-      "configFile": "lakefile.toml"
-    },
-    {
       "url": "https://github.com/leanprover-community/mathlib4",
       "type": "git",
       "subDir": null,

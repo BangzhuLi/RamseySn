@@ -50,7 +50,13 @@ apply to the original release. See [the disclosure](formalization.yaml).
 
 ## Attribution and licence
 
-© 2026 Bangzhu Li. The original Lean code and documentation in this
-submission are distributed under [CC BY-NC 4.0](LICENSE). The licence
-covers this submission snapshot. Third-party dependencies and the cited
-papers retain their own licences. No paper or upstream library is bundled.
+© 2026 Bangzhu Li. The author's Lean code and documentation on this branch
+are distributed under [CC BY-NC 4.0](LICENSE). Papers and third-party
+dependencies retain their own licences.
+
+The 202 files under [EffectiveBGT/](EffectiveBGT/) are unmodified
+Lean sources from A. Gupta’s *The quantitative structure of approximate
+groups* at the revision linked above. They are distributed under
+[Apache 2.0](LICENSE-EffectiveBGT). They are built inside this Lake
+project so the verifier can put their build outputs in the project build
+directory. No part of this dependency is imported by Challenge.

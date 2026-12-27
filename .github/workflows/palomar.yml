@@ -9,8 +9,20 @@ concurrency:
   group: palomar-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: alonipre0001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
   report:
     name: Inspect Lean build diagnostics
+    needs: palomar-preflight
+    if: failure()
     runs-on: ubuntu-24.04
     permissions:
       actions: read
@@ -18,7 +30,7 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 52058341668 -R "$GITHUB_REPOSITORY" --pattern 'mechanical-report-*'
+          gh run download ${{ github.run_id }} -R "$GITHUB_REPOSITORY" --pattern 'mechanical-report-*'
           python3 - <<'PY'
           import json, pathlib
           data = json.loads(next(pathlib.Path('.').rglob('mechanical-report.json')).read_text())

@@ -7,11 +7,9 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0"
 
-[[require]]
-name = "bgt"
-git = "https://github.com/agupta/math.git"
-rev = "2e68fdef246ac4b50fc6c8b9e72a158409d532f5"
-subDir = "effective-approximate-groups/lean"
+[[lean_lib]]
+name = "EffectiveBGT"
+globs = ["EffectiveBGT.+"]
 
 [[lean_lib]]
 name = "Ramsey"
