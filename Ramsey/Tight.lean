@@ -1,4 +1,8 @@
-import Ramsey.Intermediate
+module
+
+public import Ramsey.Intermediate
+
+@[expose] public section
 
 /-!
 # A smaller range of kernel orders

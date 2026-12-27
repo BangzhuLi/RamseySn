@@ -1,5 +1,9 @@
-import Ramsey.Index
-import Ramsey.CodeBudget
+module
+
+public import Ramsey.Index
+public import Ramsey.CodeBudget
+
+@[expose] public section
 
 /-!
 # Finite codebooks for group isomorphism types
@@ -53,7 +57,7 @@ theorem combineCodes {J : Type} (S : Finset J) (cost : ℕ) (valid : J → I →
     obtain ⟨j,hj,e⟩ := he ⟨x,hx⟩ i hi
     exact ⟨j,mem_biUnion.mpr ⟨⟨x,hx⟩,mem_univ _,hj⟩,e⟩
 
-private def Multiplication (h : ℕ) (i : I) (c : Fin h → Fin h → Fin h) : Prop :=
+def Multiplication (h : ℕ) (i : I) (c : Fin h → Fin h → Fin h) : Prop :=
   ∃ e : F i ≃ Fin h, ∀ x y, e (x*y) = c (e x) (e y)
 
 private theorem mult_unique (h : ℕ) (i j : I) (c : Fin h → Fin h → Fin h)
@@ -92,4 +96,3 @@ theorem base_models [∀ i, Fintype (F i)] (t : ℕ) (ht : 0 < t)
 
 end
 end Ramsey.Model
-

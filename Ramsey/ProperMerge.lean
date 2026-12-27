@@ -1,6 +1,10 @@
-import Ramsey.Proper
-import Ramsey.Merging
-import Mathlib.Data.Nat.Log
+module
+
+public import Ramsey.Proper
+public import Ramsey.Merging
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
 
 /-!
 # Deterministic merging of successful roots

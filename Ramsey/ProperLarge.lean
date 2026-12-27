@@ -1,6 +1,10 @@
-import Ramsey.ProperMerge
-import Ramsey.ProperRefine
-import Ramsey.TreeBase
+module
+
+public import Ramsey.ProperMerge
+public import Ramsey.ProperRefine
+public import Ramsey.TreeBase
+
+@[expose] public section
 
 /-!
 # Sparse difference labels connecting a quarter of a target

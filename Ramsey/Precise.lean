@@ -1,4 +1,8 @@
-import Ramsey.ScalesCounts
+module
+
+public import Ramsey.ScalesCounts
+
+@[expose] public section
 
 /-!
 # The nonidentity inversion-orbit experiment

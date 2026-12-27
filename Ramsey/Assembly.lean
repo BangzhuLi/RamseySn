@@ -1,6 +1,10 @@
-import Ramsey.Transport
-import Ramsey.Frequencies
-import Ramsey.Budget
+module
+
+public import Ramsey.Transport
+public import Ramsey.Frequencies
+public import Ramsey.Budget
+
+@[expose] public section
 
 /-!
 # Assembly using the actual frequency channels

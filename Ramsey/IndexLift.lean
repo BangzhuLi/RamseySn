@@ -1,7 +1,11 @@
-import Ramsey.Translate
-import Ramsey.IndexCodes
-import Ramsey.LiftCard
-import Ramsey.Chain
+module
+
+public import Ramsey.Translate
+public import Ramsey.IndexCodes
+public import Ramsey.LiftCard
+public import Ramsey.Chain
+
+@[expose] public section
 
 /-!
 # Extending an abstract group by a few generators
@@ -186,4 +190,3 @@ end Pools
 
 end
 end Ramsey.Model
-

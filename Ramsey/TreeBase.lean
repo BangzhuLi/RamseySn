@@ -1,4 +1,8 @@
-import Ramsey.Transfer
+module
+
+public import Ramsey.Transfer
+
+@[expose] public section
 
 /-!
 # The large-component hypothesis

@@ -1,5 +1,9 @@
-import Ramsey.Kernels
-import Ramsey.Assembly
+module
+
+public import Ramsey.Kernels
+public import Ramsey.Assembly
+
+@[expose] public section
 
 /-!
 # A conditional reduction with separate structural and coding inputs

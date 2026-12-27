@@ -1,0 +1,90 @@
+version: "v0.4"
+project:
+  name: "Ramsey Cayley graphs on the symmetric groups"
+  authors: ["Bangzhu Li"]
+  responsible_maintainers: ["Bangzhu Li"]
+  license: "CC-BY-NC-4.0"
+  description: >-
+    Give each inversion orbit of nonidentity permutations an independent fair
+    bit. For every sufficiently large fixed integer C, the probability of a
+    monochromatic clique of size at least m = C floor(log₂(n!)) is at most
+    4(m+3) 2^(-floor(m/8)) for all sufficiently large n depending on C.
+    A single positive constant works in the existence bound for all n ≥ 2.
+classification:
+  arxiv: ["math.CO", "math.GR"]
+  msc2020: ["05C55", "05C80", "05C25", "20B30"]
+sources:
+  - title: "Ramsey Cayley graphs on the symmetric groups"
+    type: paper
+    id: "https://hexagonmath.org/2612.03640v3"
+    contributors:
+      - name: "Bangzhu Li"
+        role: "Project coordinator and submitting contributor"
+    location: "Theorem 1.1"
+    relationship: formalizes
+    note: "The two conjuncts give the probability bound and the existence result."
+  - title: "Abelian structure in approximate groups and Alon's conjecture on Ramsey Cayley graphs"
+    authors: ["Carl Schildkraut"]
+    type: paper
+    id: "https://arxiv.org/abs/2512.15125"
+    location: "Question 12.7"
+    relationship: background
+  - title: "On the clique number of random Cayley graphs and related topics"
+    authors: ["David Conlon", "Jacob Fox", "Huy Tuan Pham", "Liana Yepremyan"]
+    type: paper
+    id: "https://arxiv.org/abs/2412.21194"
+    relationship: background
+  - title: "The quantitative structure of approximate groups"
+    type: paper
+    authors: ["A. Gupta"]
+    id: "https://arxiv.org/abs/2612.19666v2"
+    relationship: other
+    note: "The proof uses the Lean proof of the structure theorem through the pinned dependency."
+related_formalizations:
+  - id: "https://github.com/BangzhuLi/RamseySn/tree/d9a822b158765e80ed6d68c14fdb698ea3370957"
+    relationship: adapts
+    note: "The original proof is ported to public Lean modules and a Lake project on this branch."
+  - id: "https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/effective-approximate-groups/lean"
+    relationship: builds-on
+    note: "The dependency provides BGT.theorem11Quasipoly. Its proof supplies the word-box premise of the conditional reduction."
+status:
+  scope: >-
+    Both conclusions of Theorem 1.1. Only the instance of Theorem 1.2 used by
+    Theorem 1.1 is formalized. The comparison target deliberately has one
+    placeholder. There are no placeholders in the solution.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra Pro"]
+      framework: OpenAI ChatGPT and Codex
+      tool_setup: "Proof discovery, counterexample searches, mathematical writing and Lean formalization."
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: "Port to Lean modules, packaging, statement comparison and metadata."
+  notes: >-
+    Bangzhu Li coordinated the work and selected research directions. He credits
+    the new arguments, manuscript and project-specific Lean development to AI.
+fidelity:
+  divergences: >-
+    The uniform distribution on inversion-invariant Boolean functions counts
+    precisely the assignments of one fair bit per orbit. The estimate is
+    multiplied by the positive sample-space size and by the power of two.
+    The full range of Theorem 1.2 lies outside the comparison.
+review:
+  status: self-assessed
+  notes: >-
+    Li checked the problem and the statement of the main theorem. He did not
+    check the entire proof. The original project recorded kernel checks on
+    Lean 4.36 and 4.34. This port requires a fresh check. No independent
+    human review or priority assessment is claimed.
+alignment:
+  namespace: Ramsey
+  statements:
+    - source: "Theorem 1.1"
+      lean: Ramsey.alon_symmetric
+      module: Solution
+      status: proved
+      note: "Both assertions are stated in full with no extra hypothesis."

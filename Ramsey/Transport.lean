@@ -1,5 +1,9 @@
-import Ramsey.Decoder
-import Ramsey.Profiles
+module
+
+public import Ramsey.Decoder
+public import Ramsey.Profiles
+
+@[expose] public section
 
 /-!
 # From the literal decoder to profiles

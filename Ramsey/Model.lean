@@ -1,5 +1,9 @@
-import Ramsey.ChainModels
-import Ramsey.IndexLift
+module
+
+public import Ramsey.ChainModels
+public import Ramsey.IndexLift
+
+@[expose] public section
 
 /-!
 # A direct bound on small abstract kernel types in the symmetric group
@@ -42,4 +46,3 @@ theorem models_eventually :
   exact ⟨P,hp.trans hc,hs,he⟩
 
 end Ramsey.Model
-

@@ -1,6 +1,10 @@
-import Ramsey.LowFrame
-import Ramsey.HighSort
-import Mathlib.Algebra.Group.Action.End
+module
+
+public import Ramsey.LowFrame
+public import Ramsey.HighSort
+public import Mathlib.Algebra.Group.Action.End
+
+@[expose] public section
 
 /-!
 # Actual threshold streams on a block of inputs

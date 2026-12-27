@@ -1,53 +1,56 @@
 # Ramsey Cayley graphs on the symmetric groups
 
-[Paper (PDF)](paper/RamseySn.pdf) · [LaTeX](paper/RamseySn.tex) · [Formal statement](verification/Target.lean) · [Closed proof](external/Linked.lean) · [Verification](VERIFICATION.md)
+This branch supplies a self-contained statement and a linked proof of
+[Theorem 1.1](https://hexagonmath.org/2612.03640v3). The [original release](https://github.com/BangzhuLi/RamseySn/tree/d9a822b158765e80ed6d68c14fdb698ea3370957)
+contains the paper, computational checks and earlier kernel reports.
 
-**Research preprint · 17 December 2026**
+## The two assertions
 
-Project coordinated by Bangzhu Li. See [contributions and scope](#contributions-and-scope) for AI use and review status.
+Write L = ⌊log₂(n!)⌋. Assign independent fair bits to inversion orbits in
+the nonidentity elements of Sₙ. An involution receives a single bit. Two
+distinct permutations x and y are adjacent exactly when the bit of x⁻¹y is
+one. Monochromatic sets are cliques or independent sets.
 
-## Result
+* For every sufficiently large fixed integer C and all sufficiently large n
+  depending on C, the probability of a monochromatic set of size at least
+  m = CL is at most 4(m+3) 2^(−⌊m/8⌋).
+* There exists one positive integer K such that for every n ≥ 2 some such
+  graph has clique number and independence number at most KL.
 
-Give each orbit of inversion on $S_n\setminus\{1\}$ an independent fair bit. An involution gets one bit. Distinct permutations $x,y$ are adjacent when the bit at $x^{-1}y$ is one. Write $\ell=\lfloor\log_2(n!)\rfloor$.
+This answers the symmetric-group case of Schildkraut's Question 12.7.
+The larger range of the container estimate in Theorem 1.2 and an extension
+to arbitrary finite groups lie outside the statement.
 
-For every sufficiently large **fixed integer** $C$, let $m=C\ell$. For all sufficiently large $n$ depending on $C$, the probability that a clique or an independent set of size at least $m$ exists is at most
+## What to check
 
-$$
-4(m+3)\,2^{-\lfloor m/8\rfloor}.
-$$
+1. [Challenge.lean](Challenge.lean) uses only Mathlib. Compare the order
+   of quantifiers and the two finite cardinalities. Taking the uniform law
+   on symmetric Boolean functions gives exactly one bit per orbit.
+2. [Solution.lean](Solution.lean) states the same proposition directly.
+   [Plain.lean](Plain.lean) relates the finite counts to the internal model.
+   [Ramsey/Conclusion.lean](Ramsey/Conclusion.lean) reduces the result to a
+   word-box input. [ApplyGupta.lean](ApplyGupta.lean) discharges it using
+   [IndependentBridge.lean](IndependentBridge.lean) and A. Gupta's
+   [EffectiveBGT](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/effective-approximate-groups/lean).
+3. With Lean 4.36.0, run `lake exe cache get`, then `lake build Challenge Solution`.
+   The two modules must be loaded separately. The declared statement in
+   Challenge has an intentional placeholder. The Solution proof has none.
+   [comparator.json](comparator.json) selects the single conjunction and the
+   three permitted standard axioms. The GitHub workflow invokes Palomar's
+   full reusable preflight at a fixed commit.
 
-Consequently a single absolute constant $C_1$ works for every $n\ge 2$. Some undirected Cayley graph on $S_n$ has both clique number and independence number at most $C_1\ell$. This answers the symmetric-group case in [Schildkraut, Question 12.7](https://arxiv.org/abs/2512.15125). The result does not settle the problem for all finite groups.
+## Authorship and review
 
-## Read the proof
+Bangzhu Li coordinated this project. He credits GPT-6.3 Astra Pro with the
+new proof arguments, writing and project-specific Lean code. ChatGPT and
+Codex supported the work. Codex prepared this port of the original sources.
+Li checked the problem and main statement. The full argument has not been
+independently reviewed by a human to our knowledge. Earlier kernel checks
+apply to the original release. See [the disclosure](formalization.yaml).
 
-The counting problem is to describe many translates of one small set of permutations without paying for an entire permutation for every translate. The proof uses sampled differences and the action on letters to recover several centres together. An adaptive projection inequality bounds the number of possible tuples. The final probability argument counts either the target itself or a smaller witness.
+## Attribution and licence
 
-1. Start with [Theorem 1.1](paper/RamseySn.pdf) and the [Mathlib-only definition](verification/Target.lean). The two conjuncts are the tail bound and existence.
-2. Read [Plain.lean](verification/Plain.lean) for the equivalence between orbit bits and inversion-invariant functions.
-3. Follow [Conclusion.lean](Ramsey/Conclusion.lean) back to the counting lemmas. The [proof guide](docs/PROOF.md) gives entry points by argument.
-4. Inspect [IndependentBridge.lean](external/IndependentBridge.lean) and [ApplyGupta.lean](external/ApplyGupta.lean) for the use of [Gupta's structure theorem](https://arxiv.org/abs/2612.19666v2).
-
-## Reproduce
-
-The final declaration in [Linked.lean](external/Linked.lean) has no hypothesis.
-
-```lean
-theorem alon_symmetric : SymmetricRamseyTarget :=
-  Plain.plain symmetric_groups
-```
-
-The [type audit](verification/ExactAudit.lean) inspects the declaration in namespace `Ramsey`. The only transitive axioms reported are `propext`, `Classical.choice` and `Quot.sound`. The linked build uses Lean 4.36.0 and the pinned upstream Lake project. A clean Linux reproduction with Git, Bash, Python 3.10+ and elan starts at the repository root.
-
-```sh
-python3 scripts/verify.py
-```
-
-This fetches dependencies, builds the upstream imports, compiles the local modules, checks the exact type, exports the proof and invokes `leanchecker --from-export`. The upstream build is substantial. See [verification details](VERIFICATION.md) for a manual route, reuse of a pinned checkout, resource notes and the separate Lean 4.34 replay.
-
-For a quick integrity check with Python and Node.js, run `python3 scripts/check.py`. It checks the release hashes, import graph, recorded evidence and finite tests. It does **not** check a Lean proof. The two GitHub workflows keep these checks separate. The expensive workflow is manual.
-
-## Contributions and scope
-
-Bangzhu Li coordinated the project and selected research directions. Li credits **GPT-6.3 Astra Pro** with discovering the new proof arguments, writing the paper and developing this project's Lean formalisation. The work used OpenAI's ChatGPT and Codex for proof search, counterexample searches and automated checks. The linked proof uses A. Gupta's independently developed [EffectiveBGT project](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/effective-approximate-groups/lean). The paper credits the relevant counting and projection methods.
-
-The kernel checks concern the exact theorem above. The wider range in the paper's structural Theorem 1.2 has a written proof and only its required specialisation is formalised here. Independent human review and priority assessment remain open. No license for redistribution of the original project material is specified in this snapshot. Third-party dependencies retain their respective licenses.
+© 2026 Bangzhu Li. The original Lean code and documentation in this
+submission are distributed under [CC BY-NC 4.0](LICENSE). The licence
+covers this submission snapshot. Third-party dependencies and the cited
+papers retain their own licences. No paper or upstream library is bundled.

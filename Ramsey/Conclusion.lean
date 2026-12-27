@@ -1,7 +1,11 @@
-import Ramsey.GuptaBridge
-import Ramsey.Tight
-import Ramsey.Model
-import Ramsey.Precise
+module
+
+public import Ramsey.GuptaBridge
+public import Ramsey.Tight
+public import Ramsey.Model
+public import Ramsey.Precise
+
+@[expose] public section
 
 /-!
 # The main reduction

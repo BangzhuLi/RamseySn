@@ -1,5 +1,9 @@
-import Ramsey.ScalesTransfer
-import Ramsey.CompletePackets
+module
+
+public import Ramsey.ScalesTransfer
+public import Ramsey.CompletePackets
+
+@[expose] public section
 
 /-!
 The complete local decoding, the quantitative counting transfer, and

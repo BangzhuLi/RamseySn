@@ -1,6 +1,10 @@
-import Ramsey.Transfer
-import Ramsey.Aggregation
-import Ramsey.Kraft
+module
+
+public import Ramsey.Transfer
+public import Ramsey.Aggregation
+public import Ramsey.Kraft
+
+@[expose] public section
 
 /-!
 # From decodable local records to polynomial-size containers

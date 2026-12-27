@@ -1,5 +1,9 @@
-import Ramsey.Reduction
-import Ramsey.ScalesBounds
+module
+
+public import Ramsey.Reduction
+public import Ramsey.ScalesBounds
+
+@[expose] public section
 
 /-!
 # From the external growth estimates and a finite packet lemma to all layers

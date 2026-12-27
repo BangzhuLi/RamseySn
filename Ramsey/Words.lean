@@ -1,9 +1,13 @@
-import Ramsey.Growth
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Nat.Find
+module
+
+public import Ramsey.Growth
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 /-!
 # Encoding a word box
@@ -56,7 +60,7 @@ theorem uses_append (i : Fin r) (w z : Word r) :
     uses i (w ++ z) = uses i w + uses i z := by
   simp only [uses, List.filter_append, List.length_append]
 
-private def reverseSigns : Word r → Word r
+def reverseSigns : Word r → Word r
   | [] => []
   | (i,b)::w => reverseSigns w ++ [(i,!b)]
 
@@ -188,7 +192,7 @@ theorem IsBox.encode (h : IsBox P H v ok) (hB : P.card ≤ B) :
     have hu : uses i w ≤ w.length := List.length_filter_le _ _
     exact Nat.le_findGreatest (hu.trans (hlen.le.trans hB)) (hw i)
 
-private noncomputable def rankPool (kernels : Finset (Subgroup G)) (r B : ℕ) :
+noncomputable def rankPool (kernels : Finset (Subgroup G)) (r B : ℕ) :
     Finset (Finset G) := by
   classical
   let codes := (univ : Finset (Fin r → G)) ×ˢ (univ : Finset (Fin r → Fin (B+1)))
@@ -292,4 +296,3 @@ theorem small_doubling_partition {kernels : Finset (Subgroup G)} {K rank mult : 
   exact mem_image.mpr ⟨P,mem_filter.mpr ⟨hmem,hB⟩,rfl⟩
 
 end Ramsey.Words
-

@@ -1,4 +1,8 @@
-import Ramsey.Decoder
+module
+
+public import Ramsey.Decoder
+
+@[expose] public section
 
 /-!
 # Fixed-width records and bounded lists

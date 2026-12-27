@@ -1,4 +1,8 @@
-import Ramsey.LowRun
+module
+
+public import Ramsey.LowRun
+
+@[expose] public section
 
 /-!
 # Constructing the complete family of low channels

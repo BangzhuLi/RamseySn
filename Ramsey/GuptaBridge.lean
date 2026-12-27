@@ -1,6 +1,10 @@
-import Ramsey.ScalesExternal
-import Mathlib.Algebra.Group.Pointwise.Finset.Basic
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+module
+
+public import Ramsey.ScalesExternal
+public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+@[expose] public section
 
 /-!
 # The exact global real-parameter input and its integer specialisation

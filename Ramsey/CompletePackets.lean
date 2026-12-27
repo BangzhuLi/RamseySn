@@ -1,6 +1,10 @@
-import Ramsey.Joint
-import Ramsey.High
-import Ramsey.Low
+module
+
+public import Ramsey.Joint
+public import Ramsey.High
+public import Ramsey.Low
+
+@[expose] public section
 
 /-!
 # Complete packet construction

@@ -1,4 +1,8 @@
-import Mathlib.Data.Fintype.Card
+module
+
+public import Mathlib.Data.Fintype.Card
+
+@[expose] public section
 
 /-! Enumerating one set of nodes for all thresholds, by nonincreasing weight. -/
 namespace Ramsey.HighSort

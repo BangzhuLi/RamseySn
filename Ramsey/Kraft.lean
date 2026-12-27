@@ -1,9 +1,13 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Union
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Finset.Union
+
+@[expose] public section
 
 /-!
 # Kraft's inequality for binary records
@@ -18,7 +22,7 @@ namespace Ramsey.Kraft
 
 variable {R : Type*} [Fintype R]
 
-private def words (n : ℕ) : Finset (List Bool) :=
+def words (n : ℕ) : Finset (List Bool) :=
   univ.image (fun f : Fin n → Bool => List.ofFn f)
 
 private theorem card_words (n : ℕ) : (words n).card = 2 ^ n := by
@@ -79,4 +83,3 @@ theorem inequality (code : R → List Bool)
   simpa only [fun b => pow_sub₀ (2 : ℝ) ht.ne' (hn b)] using he
 
 end Ramsey.Kraft
-

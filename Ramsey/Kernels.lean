@@ -1,6 +1,10 @@
-import Ramsey.Words
-import Mathlib.GroupTheory.Index
-import Mathlib.Data.Fintype.Perm
+module
+
+public import Ramsey.Words
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Data.Fintype.Perm
+
+@[expose] public section
 
 /-!
 # From subgroup indices to kernels in a symmetric group
@@ -39,15 +43,15 @@ private theorem index_code (h : IndexBound F b) (U : Set α) :
       ← Nat.card_eq_fintype_card, Nat.card_coe_set_eq]
   exact h _
 
-private def fiber (root : α → α) (z : α) : Set α := {x | root x = z}
+def fiber (root : α → α) (z : α) : Set α := {x | root x = z}
 
-private abbrev Record (F α : Type*) (b : ℕ) :=
+abbrev Record (F α : Type*) (b : ℕ) :=
   (α → α) × (α → F) × (α → Fin b)
 
-private abbrev Encoder (F α : Type*) [Group F] (b : ℕ) :=
+abbrev Encoder (F α : Type*) [Group F] (b : ℕ) :=
   ∀ U : Set α, {H : Subgroup F // H.index = U.ncard} ↪ (U → Fin b)
 
-private def reads (E : Encoder F α b) (c : Record F α b) (g : F) (x y : α) : Prop :=
+def reads (E : Encoder F α b) (c : Record F α b) (g : F) (x y : α) : Prop :=
   c.1 x = c.1 y ∧
     ∃ H : {H : Subgroup F // H.index = (fiber c.1 (c.1 x)).ncard},
       (∀ u : fiber c.1 (c.1 x), c.2.2 u.val = E _ H u) ∧
@@ -238,4 +242,3 @@ theorem public_errors (n K rank mult : ℕ)
     exact small_doubling_partition hstruct hcover A ha hK hs hm
 
 end Ramsey.Kernels
-

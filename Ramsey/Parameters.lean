@@ -1,5 +1,9 @@
-import Ramsey.Common
-import Ramsey.Scales
+module
+
+public import Ramsey.Common
+public import Ramsey.Scales
+
+@[expose] public section
 
 /-! Explicit choices at a fixed scale. The same integer data control both
 the common sample and the local decoders. -/

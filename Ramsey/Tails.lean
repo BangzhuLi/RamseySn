@@ -1,5 +1,9 @@
-import Ramsey.Aggregation
-import Ramsey.Sampling
+module
+
+public import Ramsey.Aggregation
+public import Ramsey.Sampling
+
+@[expose] public section
 
 /-!
 # A finite dyadic budget for simultaneous sampling
@@ -138,4 +142,3 @@ theorem exists_sample_for_fibers {J : Type*} [Fintype J]
     linarith [mul_le_mul_of_nonneg_left hv' hp, hb j, hvmin j]
 
 end Ramsey.Sampling
-

@@ -1,9 +1,13 @@
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Logic.Relation
-import Mathlib.Algebra.Group.Action.Basic
+module
+
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Logic.Relation
+public import Mathlib.Algebra.Group.Action.Basic
+
+@[expose] public section
 
 /-!
 # Simultaneous merging of high-multiplicity fibres

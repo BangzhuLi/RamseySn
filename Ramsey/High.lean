@@ -1,4 +1,8 @@
-import Ramsey.HighTrace
+module
+
+public import Ramsey.HighTrace
+
+@[expose] public section
 
 /-! Construct all heavy channels of a packet from the shared sample tables. -/
 namespace Ramsey.High

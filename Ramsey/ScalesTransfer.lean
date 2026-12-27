@@ -1,8 +1,12 @@
-import Ramsey.ScalesCounts
-import Ramsey.Local
-import Ramsey.ProperLarge
-import Ramsey.Tree
-import Ramsey.Index
+module
+
+public import Ramsey.ScalesCounts
+public import Ramsey.Local
+public import Ramsey.ProperLarge
+public import Ramsey.Tree
+public import Ramsey.Index
+
+@[expose] public section
 
 /-!
 # The two finite counting inputs and the complete transfer

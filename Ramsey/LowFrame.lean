@@ -1,5 +1,9 @@
-import Ramsey.LowCode
-import Ramsey.Common
+module
+
+public import Ramsey.LowCode
+public import Ramsey.Common
+
+@[expose] public section
 
 /-!
 # Low-channel header

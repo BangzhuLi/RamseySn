@@ -1,4 +1,8 @@
-import Ramsey.Scales
+module
+
+public import Ramsey.Scales
+
+@[expose] public section
 
 /-!
 # Choosing the dyadic scale and paying the global dictionary budget

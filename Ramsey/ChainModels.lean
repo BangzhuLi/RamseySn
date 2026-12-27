@@ -1,5 +1,9 @@
-import Ramsey.Chain
-import Ramsey.IndexCodes
+module
+
+public import Ramsey.Chain
+public import Ramsey.IndexCodes
+
+@[expose] public section
 
 /-!
 # Two rounds of finite group-type coding

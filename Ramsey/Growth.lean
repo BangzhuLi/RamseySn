@@ -1,10 +1,14 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 # From one-sided doubling to a quantitative approximate group
@@ -349,7 +353,7 @@ def delta (A : Finset G) : Finset G := (A ×ˢ A).image leftDiff
 
 /-- A record for a product has a leading letter in A and a suffix in a
 finite alphabet B. This lets us induct without needing any list indexing. -/
-private def readRecord {β : Type*} (d : β → G) (p : G × β) := p.1 * d p.2
+def readRecord {β : Type*} (d : β → G) (p : G × β) := p.1 * d p.2
 
 /-- Extending a record by a popular factor changes (u, suffix) into
 (a, b⁻¹u, suffix). Once the factor ab⁻¹ is fixed, the extension is injective. -/
@@ -655,4 +659,3 @@ theorem partition_from_structure (A : Finset G) (K : ℕ)
   exact ⟨r,hi,hr.trans hz,he⟩
 
 end Ramsey.Growth
-

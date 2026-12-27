@@ -1,4 +1,8 @@
-import Ramsey.Public
+module
+
+public import Ramsey.Public
+
+@[expose] public section
 
 /-! Counting the block identifiers, row tables and pair tables. -/
 namespace Ramsey.Fixed

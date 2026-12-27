@@ -1,6 +1,10 @@
-import Ramsey.Tails
-import Ramsey.Balancing
-import Ramsey.Transfer
+module
+
+public import Ramsey.Tails
+public import Ramsey.Balancing
+public import Ramsey.Transfer
+
+@[expose] public section
 
 /-!
 # A seed and sampled differences for local counting

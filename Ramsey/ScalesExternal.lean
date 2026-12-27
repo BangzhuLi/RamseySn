@@ -1,5 +1,9 @@
-import Ramsey.ScalesReduction
-import Mathlib.Data.Fintype.Sigma
+module
+
+public import Ramsey.ScalesReduction
+public import Mathlib.Data.Fintype.Sigma
+
+@[expose] public section
 
 /-!
 # The quantitative forms of the external inputs

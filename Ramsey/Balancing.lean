@@ -1,5 +1,9 @@
-import Ramsey.Aggregation
-import Ramsey.Frequencies
+module
+
+public import Ramsey.Aggregation
+public import Ramsey.Frequencies
+
+@[expose] public section
 
 /-!
 # Simultaneous balancing of low-frequency weights
@@ -16,7 +20,7 @@ open Finset Ramsey.Aggregation
 
 noncomputable section
 
-private def factor (u w : ℕ) : ℝ := 1 + (w : ℝ) / u
+def factor (u w : ℕ) : ℝ := 1 + (w : ℝ) / u
 
 private lemma factor_nonneg (u w : ℕ) : 0 ≤ factor u w :=
   add_nonneg zero_le_one (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
@@ -65,7 +69,7 @@ variable {X Y S : Type*} [Fintype X] [Fintype Y] [Fintype S]
     [DecidableEq X] [DecidableEq S] [Nonempty S]
 
 omit [Nonempty S] in
-private def potential (u : ℕ) (w : X → ℕ) (b : S) (f : X → S) : ℝ :=
+def potential (u : ℕ) (w : X → ℕ) (b : S) (f : X → S) : ℝ :=
   ∏ x with f x = b, factor u (w x)
 
 omit [DecidableEq X] [Nonempty S] [Fintype S] in
@@ -260,4 +264,3 @@ theorem balanced_cover_of_bits (A : Finset (Equiv.Perm X)) (u e : ℕ) (hu : 0 <
 end
 
 end Ramsey.Balancing
-

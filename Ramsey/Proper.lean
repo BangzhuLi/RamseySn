@@ -1,5 +1,9 @@
-import Ramsey.Tails
-import Mathlib.Data.Finset.Prod
+module
+
+public import Ramsey.Tails
+public import Mathlib.Data.Finset.Prod
+
+@[expose] public section
 
 /-!
 # Directed colour exploration by a finite potential argument

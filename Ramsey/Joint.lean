@@ -1,5 +1,9 @@
-import Ramsey.PublicCost
-import Ramsey.CommonSample
+module
+
+public import Ramsey.PublicCost
+public import Ramsey.CommonSample
+
+@[expose] public section
 
 /-! A single family of packets, indexed by the common public information.
 No label, centre or witness is paid for as a separate public permutation. -/

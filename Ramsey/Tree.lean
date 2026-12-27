@@ -1,5 +1,9 @@
-import Ramsey.TreeBase
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import Ramsey.TreeBase
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 
 /-!
 # Encoding via ternary generation
@@ -158,7 +162,7 @@ theorem seeds_of_large (hm : 0 < A.card) (hk : (diff A).card ≤ k*A.card)
     intro y hy
     exact (across hclosed (he.trans (diff_mono hLU)) (hconn x hx y hy)).mp hxU
 
-private def seedPool (Y : Finset G) (d : ℕ) : Finset (Finset G) :=
+def seedPool (Y : Finset G) (d : ℕ) : Finset (Finset G) :=
   univ.image fun f : Fin d → ↥Y => univ.image fun i => (f i).val
 
 omit [Group G] in
@@ -186,7 +190,7 @@ private theorem seedPool_mem {Y R : Finset G} {d : ℕ} (hn : R.Nonempty)
     refine mem_image.mpr ⟨e ⟨a,ha⟩,mem_univ _,?_⟩
     exact congrArg Subtype.val (hf ⟨a,ha⟩)
 
-private def nextSets (m : ℕ) (R : Finset G) : Finset (Finset G) :=
+def nextSets (m : ℕ) (R : Finset G) : Finset (Finset G) :=
   if R.card ≤ m then
     (R ×ˢ (R ×ˢ R)).image fun p => insert (p.1 * (p.2.1⁻¹ * p.2.2)) R
   else ∅
@@ -219,7 +223,7 @@ private theorem nextSets_step {R : Finset G} (hn : R.Nonempty) (hs : R ⊆ A)
     · rw [card_insert_of_notMem hr]
       exact Nat.lt_succ_self _
 
-private def chains (m : ℕ) : ℕ → Finset G → Finset (Finset G)
+def chains (m : ℕ) : ℕ → Finset G → Finset (Finset G)
   | 0, R => {R}
   | d+1, R => (nextSets m R).biUnion (chains m d)
 
@@ -290,4 +294,3 @@ theorem count (Y : Finset G) (m k u : ℕ) (hm : 0 < m)
     (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) _))
 
 end Ramsey.Tree
-

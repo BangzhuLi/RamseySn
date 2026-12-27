@@ -1,2 +1,0 @@
-replaying Direct with --fresh
-leanchecker -v --fresh Direct exit code 0

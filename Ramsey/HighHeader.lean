@@ -1,4 +1,8 @@
-import Ramsey.HighBands
+module
+
+public import Ramsey.HighBands
+
+@[expose] public section
 
 /-! A prefix-free graph and seed header, valid simultaneously at all thresholds. -/
 namespace Ramsey.High

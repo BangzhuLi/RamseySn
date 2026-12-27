@@ -1,4 +1,8 @@
-import Ramsey.HighHeader
+module
+
+public import Ramsey.HighHeader
+
+@[expose] public section
 
 /-! From one sampled permutation configuration to all heavy threshold streams. -/
 namespace Ramsey.High

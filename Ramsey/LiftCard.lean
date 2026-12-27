@@ -1,4 +1,8 @@
-import Ramsey.Index
+module
+
+public import Ramsey.Index
+
+@[expose] public section
 
 /-! Counting the action on cosets, offsets of old generators and images
 of coset representatives under the new generators. -/

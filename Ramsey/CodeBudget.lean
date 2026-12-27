@@ -1,4 +1,8 @@
-import Ramsey.Scales
+module
+
+public import Ramsey.Scales
+
+@[expose] public section
 
 /-!
 # Cost of two small-index group extensions

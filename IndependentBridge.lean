@@ -1,5 +1,9 @@
-import EffectiveBGT.QuasipolyBGT
-import EffectiveBGT.ProgressionSubgroup
+module
+
+public import EffectiveBGT.QuasipolyBGT
+public import EffectiveBGT.ProgressionSubgroup
+
+@[expose] public section
 
 /- Independently stated global word-box consequence. This file is outside the
    author's library. We use mathematical groups, a finite subgroup and
@@ -146,7 +150,4 @@ theorem global_word_box_quasipoly {G : Type} [Group G] [DecidableEq G]
   exact ⟨P,X,r,H,v,N,ne,psub,xs,fun x hx => Finset.mem_mul.mpr (cov hx),
     xc,rk,fin,kin,pos,norm,box⟩
 
-#print axioms IndependentAudit.coset_word_box
-#print axioms IndependentAudit.global_word_box_quasipoly
-#print axioms BGT.theorem11Quasipoly
 end IndependentAudit

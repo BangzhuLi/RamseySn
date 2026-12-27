@@ -1,13 +1,17 @@
-import Ramsey.Merging
-import Mathlib.Algebra.Group.Action.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.List.Pairwise
-import Mathlib.Logic.Relation
+module
+
+public import Ramsey.Merging
+public import Mathlib.Algebra.Group.Action.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.List.Pairwise
+public import Mathlib.Logic.Relation
+
+@[expose] public section
 
 /-!
 # Decoding shared differences

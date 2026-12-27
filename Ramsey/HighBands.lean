@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Group.Action.End
-import Ramsey.Common
-import Ramsey.LowCode
-import Ramsey.HighSort
+module
+
+public import Mathlib.Algebra.Group.Action.End
+public import Ramsey.Common
+public import Ramsey.LowCode
+public import Ramsey.HighSort
+
+@[expose] public section
 
 /-! One shared list of sampled edges per dyadic band and input letter. -/
 namespace Ramsey.High

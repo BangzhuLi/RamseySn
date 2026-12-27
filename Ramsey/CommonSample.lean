@@ -1,4 +1,8 @@
-import Ramsey.Common
+module
+
+public import Ramsey.Common
+
+@[expose] public section
 
 /-!
 # A shared sample for all directed cuts, majority rows and light blocks
@@ -112,8 +116,8 @@ private theorem light_mass (cfg : Good p n m j B cutoff)
     _ ≤ p.U * p.u := cfg.large
     _ ≤ p.u * v := by rw [Nat.mul_comm]; exact Nat.mul_le_mul_left _ hv
 
-private abbrev Heavy (n s : ℕ) := Fin n × Fin n × Finset (Fin s) × Option (Fin s)
-private abbrev Light (n q s : ℕ) := Fin q × Fin n × Fin s
+abbrev Heavy (n s : ℕ) := Fin n × Fin n × Finset (Fin s) × Option (Fin s)
+abbrev Light (n q s : ℕ) := Fin q × Fin n × Fin s
 
 private theorem heavy_bits (cfg : Good p n m j B cutoff) :
     Fintype.card (Heavy n p.s) ≤ 2 ^ (4*B) := by
@@ -164,14 +168,14 @@ theorem light_candidates (A : Finset (Sym n)) (block : Fin n → Fin p.q)
   rw [← ht] at hc
   simpa only [C, mem_filter] using hc
 
-private def eligible (A : Finset (Sym n)) (piece : Sym n → Fin p.s) (u₀ : ℕ) :
+def eligible (A : Finset (Sym n)) (piece : Sym n → Fin p.s) (u₀ : ℕ) :
     Heavy n p.s → Prop
   | (x,y,J,none) => u₀ ≤ (fibre A x y).card ∧ (part (fibre A x y) piece J).Nonempty ∧
       2 * (part (fibre A x y) piece J).card ≤ (fibre A x y).card
   | (x,y,J,some _) => u₀ ≤ (fibre A x y).card ∧
       (fibre A x y).card < 2 * (part (fibre A x y) piece J).card
 
-private def allowed (A : Finset (Sym n)) (a : Fin p.s → Sym n) (piece : Sym n → Fin p.s) :
+def allowed (A : Finset (Sym n)) (a : Fin p.s → Sym n) (piece : Sym n → Fin p.s) :
     Heavy n p.s → Sym n → Prop
   | (x,y,J,none) => cutDifference (fibre A x y) piece J
   | (x,y,J,some i) => fun g => a i * g ∈ part (fibre A x y) piece J

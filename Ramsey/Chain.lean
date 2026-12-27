@@ -1,6 +1,10 @@
-import Ramsey.Index
-import Mathlib.Algebra.Group.Action.End
-import Mathlib.Data.Nat.Find
+module
+
+public import Ramsey.Index
+public import Mathlib.Algebra.Group.Action.End
+public import Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 /-!
 # A short extension at a prescribed order threshold

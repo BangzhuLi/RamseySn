@@ -1,4 +1,8 @@
-import Ramsey
+module
+
+public import Ramsey
+
+@[expose] public section
 
 /-!
 # Independent statement check
@@ -20,7 +24,7 @@ abbrev Invariant (G : Type) [Group G] :=
 
 variable {G : Type} [Group G] [Fintype G] [DecidableEq G]
 
-private def representative (i : Orbit G) : Nonidentity G :=
+def representative (i : Orbit G) : Nonidentity G :=
   Classical.choose (orbit_surjective i)
 
 private theorem rep_spec (i : Orbit G) : orbit (representative i) = i :=
@@ -104,8 +108,3 @@ theorem plain (h : RandomBound ∧ NonidentityGraphBound) :
 
 end
 end Ramsey.Plain
-
-#print axioms Ramsey.Plain.colourEquiv
-#print axioms Ramsey.Plain.badFunctions_card
-#print axioms Ramsey.Plain.plain
-#check Ramsey.Plain.plain

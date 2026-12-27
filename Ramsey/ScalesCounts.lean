@@ -1,4 +1,8 @@
-import Ramsey.ScalesExternal
+module
+
+public import Ramsey.ScalesExternal
+
+@[expose] public section
 
 /-!
 # A transfer using two weaker counting estimates

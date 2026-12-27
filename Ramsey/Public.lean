@@ -1,5 +1,9 @@
-import Ramsey.Parameters
-import Ramsey.Reduction
+module
+
+public import Ramsey.Parameters
+public import Ramsey.Reduction
+
+@[expose] public section
 
 /-!
 # Encoding the public information

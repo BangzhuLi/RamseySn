@@ -1,5 +1,9 @@
-import Ramsey.Proper
-import Ramsey.Transfer
+module
+
+public import Ramsey.Proper
+public import Ramsey.Transfer
+
+@[expose] public section
 
 /-!
 # Refining directed differences into balanced colours
@@ -108,4 +112,3 @@ theorem refine_diff (A : Finset G) (k : ℕ) (hk : 1 ≤ k) (hka : k ≤ A.card)
         omega
 
 end Ramsey.Proper
-

@@ -1,6 +1,10 @@
-import Ramsey.Assembly
-import Ramsey.Tails
-import Ramsey.Balancing
+module
+
+public import Ramsey.Assembly
+public import Ramsey.Tails
+public import Ramsey.Balancing
+
+@[expose] public section
 
 namespace Ramsey.Common
 open Finset Ramsey.Transfer Ramsey.Budget Ramsey.Frequencies Ramsey.Merging

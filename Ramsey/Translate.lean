@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Index
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Data.Fintype.EquivFin
+
+@[expose] public section
 
 /-! Transversal coordinates and the rigidity of a labelled regular action. -/
 namespace Ramsey.Model

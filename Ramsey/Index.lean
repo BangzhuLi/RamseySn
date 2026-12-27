@@ -1,5 +1,9 @@
-import Ramsey.Kernels
-import Mathlib.Data.Nat.Log
+module
+
+public import Ramsey.Kernels
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
 
 /-!
 # Counting subgroups by index via redundant generating tuples
@@ -20,7 +24,7 @@ set_option autoImplicit false
 
 variable {F : Type*} [Group F] [Fintype F]
 
-private def elems (H : Subgroup F) : Finset F := (H : Set F).toFinset
+def elems (H : Subgroup F) : Finset F := (H : Set F).toFinset
 
 private theorem elems_card (H : Subgroup F) : (elems H).card = Nat.card H := by
   rw [elems, Set.toFinset_card, ← Nat.card_eq_fintype_card]
@@ -41,10 +45,10 @@ private theorem doubles {U H : Subgroup F} (h : U < H) :
   exact Nat.mul_le_mul_left _ hc2
 
 omit [Fintype F] in
-private def generated {d : ℕ} (t : Fin d → F) : Subgroup F :=
+def generated {d : ℕ} (t : Fin d → F) : Subgroup F :=
   Subgroup.closure (Set.range t)
 
-private def choices (U H : Subgroup F) : Finset F :=
+def choices (U H : Subgroup F) : Finset F :=
   if U = H then elems H else elems H \ elems U
 
 private theorem choices_card {U H : Subgroup F} (h : U ≤ H) :
@@ -62,7 +66,7 @@ private theorem choices_card {U H : Subgroup F} (h : U ≤ H) :
     omega
 
 omit [Fintype F] in
-private def push {d : ℕ} (t : Fin d → F) (a : F) : Fin (d+1) → F :=
+def push {d : ℕ} (t : Fin d → F) (a : F) : Fin (d+1) → F :=
   Fin.cons (α := fun _ => F) a t
 
 private theorem extend_good {d : ℕ} {t : Fin d → F} {a : F} {H : Subgroup F}
@@ -226,4 +230,3 @@ theorem index_bound_of_card_le {B : ℕ} (h : Fintype.card F ≤ B) : IndexBound
 
 end
 end Ramsey.Kernels
-
